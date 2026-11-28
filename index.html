@@ -8,7 +8,10 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SD Loft Чебоксары — Два лофта по 120 м² | Пульт и Бронирование</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <title>SD Loft Чебоксары — Сеть двух стильных лофтов по 120 м²</title>
   <meta name="description" content="Аренда стильных лофтов SD Loft в Чебоксарах по 120 м² (ул. Богдана Хмельницкого, 67 и ул. Текстильщиков, 8к16). Караоке, PlayStation, клубный свет, 0 ₽ пробковый сбор, шумим 24/7!" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -48,7 +51,8 @@
     body {
       background-color: var(--bg-base);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Roboto, "Noto Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Display", Roboto, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       -webkit-overflow-scrolling: touch;
@@ -1242,6 +1246,343 @@
       padding: 2px 0;
     }
     .footer-links button:hover, .footer-links a:hover { color: var(--accent-2); }
+
+    /* === v10 PRO CINEMA HERO, 60FPS TRANSITIONS & ZERO-FLICKER ENGINE === */
+    html { scroll-behavior: smooth; }
+
+    .card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    @keyframes pageEnterAnim {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .page-enter {
+      animation: pageEnterAnim 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* КИНЕМАТОГРАФИЧЕСКИЙ HERO С ЖИВЫМ ВИДЕОФОНОМ (hero.mp4 + KEN BURNS 3D ВИДЕОТУР) */
+    .cinema-hero {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      margin-top: 16px;
+      min-height: 520px;
+      border: 1px solid rgba(226, 165, 95, 0.30);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(255, 245, 230, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 78% 22%, rgba(226, 165, 95, 0.22), rgba(204, 98, 51, 0.14) 46%, #120F0D 88%);
+      isolation: isolate;
+    }
+    .cinema-hero.cinema-tek {
+      border-color: rgba(66, 179, 130, 0.36);
+      background: radial-gradient(circle at 78% 22%, rgba(66, 179, 130, 0.24), rgba(32, 85, 64, 0.16) 46%, #101412 88%);
+    }
+    @media (max-width: 720px) {
+      .cinema-hero { min-height: 470px; border-radius: 24px; }
+    }
+
+    .cinema-media-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .cinema-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale3d(1.01, 1.01, 1) translate3d(0, 0, 0);
+      transition: opacity 1.7s cubic-bezier(0.4, 0, 0.2, 1), transform 7.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: opacity, transform;
+      background: radial-gradient(circle at 72% 28%, rgba(226, 165, 95, 0.20), #14110F 85%);
+    }
+    .cinema-tek .cinema-slide {
+      background: radial-gradient(circle at 72% 28%, rgba(66, 179, 130, 0.20), #111614 85%);
+    }
+    .cinema-slide.active {
+      opacity: 1;
+      transform: scale3d(1.11, 1.11, 1) translate3d(-1.4%, -1.1%, 0);
+    }
+    .cinema-slide:nth-child(even).active {
+      transform: scale3d(1.11, 1.11, 1) translate3d(1.4%, -0.9%, 0);
+    }
+    .cinema-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.08) contrast(1.04);
+    }
+
+    .cinema-mp4 {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.1s ease;
+      z-index: 2;
+      filter: saturate(1.08) contrast(1.03);
+    }
+    .cinema-mp4.ready { opacity: 1; }
+
+    @keyframes bokehFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.34; }
+      50% { transform: translate3d(26px, -18px, 0) scale(1.18); opacity: 0.54; }
+    }
+    @keyframes bokehFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.26; }
+      50% { transform: translate3d(-24px, 16px, 0) scale(1.15); opacity: 0.46; }
+    }
+    .cinema-bokeh-a, .cinema-bokeh-b {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(46px);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .cinema-bokeh-a {
+      width: 260px; height: 260px;
+      top: -40px; right: 8%;
+      background: rgba(226, 165, 95, 0.32);
+      animation: bokehFloatA 9s ease-in-out infinite;
+    }
+    .cinema-bokeh-b {
+      width: 240px; height: 240px;
+      bottom: 10%; left: 5%;
+      background: rgba(204, 98, 51, 0.26);
+      animation: bokehFloatB 11s ease-in-out infinite;
+    }
+    .cinema-tek .cinema-bokeh-a { background: rgba(66, 179, 130, 0.30); }
+
+    .cinema-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background:
+        linear-gradient(180deg, rgba(14, 12, 10, 0.50) 0%, rgba(14, 12, 10, 0.32) 34%, rgba(14, 12, 10, 0.84) 72%, rgba(14, 12, 10, 0.97) 100%),
+        radial-gradient(circle at 80% 22%, rgba(16, 14, 12, 0.12), rgba(16, 14, 12, 0.62) 85%);
+      pointer-events: none;
+    }
+
+    .cinema-top-hud {
+      position: relative;
+      z-index: 6;
+      padding: 18px 22px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .story-bars {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+    .story-bar {
+      flex: 1;
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(255, 244, 230, 0.22);
+      overflow: hidden;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+    }
+    .story-bar-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #E2A55F, #FFF0D6);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .story-bar.passed .story-bar-fill { width: 100%; opacity: 0.78; }
+    @keyframes storyFillProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .story-bar.current .story-bar-fill {
+      animation: storyFillProgress 5.8s linear forwards;
+    }
+
+    .live-reel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 14, 12, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 238, 218, 0.16);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #F7F2EB;
+      width: fit-content;
+      max-width: 100%;
+    }
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.84); }
+    }
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FF6B4A;
+      box-shadow: 0 0 10px #FF6B4A;
+      flex-shrink: 0;
+      animation: pulseRec 1.8s ease-in-out infinite;
+    }
+
+    .cinema-content {
+      position: relative;
+      z-index: 6;
+      padding: 28px 24px 24px;
+    }
+    @media (max-width: 640px) {
+      .cinema-top-hud { padding: 14px 16px 0; }
+      .cinema-content { padding: 22px 16px 18px; }
+    }
+
+    .glass-utp-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    @media (max-width: 760px) {
+      .glass-utp-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    }
+    .glass-utp-box {
+      background: rgba(20, 17, 15, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 238, 218, 0.14);
+      border-radius: 18px;
+      padding: 12px 13px;
+    }
+
+    .zone-preview img {
+      transition: opacity 0.30s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .zone-preview.fading img {
+      opacity: 0.22;
+      transform: scale(1.03);
+    }
+    .showcase-card, .scenario-card, .equip-card, .review-card {
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+    }
+    @media (hover: hover) {
+      .showcase-card:hover, .scenario-card:hover, .equip-card:hover, .review-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(226, 165, 95, 0.32);
+      }
+    }
+
+    /* Плавный аккордеон FAQ (0fr -> 1fr) */
+    .faq-body-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .faq-item.open .faq-body-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .faq-body-inner { overflow: hidden; }
+    .faq-icon-plus {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(226, 165, 95, 0.12);
+      color: var(--accent-2);
+      font-size: 17px;
+      flex-shrink: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    }
+    .faq-item.open .faq-icon-plus {
+      transform: rotate(45deg);
+      background: rgba(226, 165, 95, 0.26);
+    }
+
+    /* Плавный вход полноэкранного фото (Lightbox) */
+    @keyframes lbFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes lbZoomIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .lightbox-backdrop {
+      animation: lbFadeIn 0.22s ease both;
+    }
+    .lightbox-box {
+      animation: lbZoomIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .lightbox-stage img {
+      transition: opacity 0.22s ease;
+    }
+
+    /* Плавающая стеклянная панель быстрого расчёта при прокрутке */
+    .floating-book-bar {
+      position: fixed;
+      left: 50%;
+      bottom: calc(12px + var(--safe-bottom));
+      transform: translate3d(-50%, 130%, 0);
+      opacity: 0;
+      z-index: 45;
+      width: calc(100vw - 24px);
+      max-width: 540px;
+      background: rgba(22, 18, 15, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(226, 165, 95, 0.42);
+      border-radius: 999px;
+      padding: 8px 10px 8px 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+    .floating-book-bar.visible {
+      transform: translate3d(-50%, 0, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cinema-slide, .reveal-card, .page-enter {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body class="theme-bogdanka">
@@ -1508,6 +1849,9 @@
       mobileMenuOpen: false,
       lightbox: null,
       openFaq: 0,
+      heroSlideIdx: 0,
+      calcInView: false,
+      scrolledDown: false,
       mapTab: "both",
       staffSubTab: urlSubTabMatch ? urlSubTabMatch[1] : "booking",
       staffPinOk: localStorage.getItem("sd_staff_pin_ok") === "1",
@@ -1705,6 +2049,13 @@
       if (!iso || iso.length < 10) return iso || "";
       return iso.slice(8, 10) + "." + iso.slice(5, 7) + "." + iso.slice(0, 4);
     }
+    function escAttr(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
 
     function buildEstimateText(idStr) {
       const c = calc();
@@ -1813,9 +2164,52 @@
       return btns.join("");
     }
 
-    window.setTab = function(t) { haptic("light"); state.tab = t; render(); };
-    window.setLoft = function(l) { haptic("light"); state.loft = l; state.zoneIdx = 0; ensureValidModeAndHours(); render(); };
-    window.setZone = function(i) { haptic("light"); state.zoneIdx = i; render(); };
+    function canPatchCalcInPlace_() {
+      return (state.tab === "site" || state.tab === "mini") && Boolean(document.getElementById("calcSection") || document.getElementById("finderWidgetMount"));
+    }
+
+    window.setTab = function(t) { haptic("light"); state.tab = t; render(true); };
+    window.setLoft = function(l) {
+      haptic("light");
+      state.loft = l;
+      state.zoneIdx = 0;
+      ensureValidModeAndHours();
+      syncBodyTheme();
+      if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
+      else render();
+    };
+    window.setZone = function(i) {
+      haptic("light");
+      state.zoneIdx = i;
+      if (state.tab === "site") {
+        const lfKey = state.page === "tekstil" ? "tekstil" : (state.page === "bogdanka" ? "bogdanka" : state.loft);
+        const zn = LOFTS[lfKey].zones[i] || LOFTS[lfKey].zones[0];
+        const cards = document.querySelectorAll(".zone-card");
+        cards.forEach((btn, idx) => btn.classList.toggle("active", idx === i));
+        const prevBox = document.getElementById("zonePreviewBox");
+        const imgEl = document.getElementById("zonePreviewImg");
+        const tEl = document.getElementById("zoneCapTime");
+        const nEl = document.getElementById("zoneCapName");
+        const dEl = document.getElementById("zoneCapDesc");
+        if (prevBox && imgEl && nEl) {
+          prevBox.classList.add("fading");
+          setTimeout(() => {
+            imgEl.style.display = "";
+            imgEl.src = zn.img;
+            imgEl.alt = zn.name;
+            if (tEl) tEl.textContent = "РУМТУР " + zn.t;
+            nEl.textContent = zn.name;
+            if (dEl) dEl.textContent = zn.d;
+            prevBox.setAttribute("onclick", "openLightbox('" + lfKey + "', " + i + ")");
+            const zoomBtn = document.getElementById("zoneOpenLbBtn");
+            if (zoomBtn) zoomBtn.setAttribute("onclick", "openLightbox('" + lfKey + "', " + i + ")");
+            prevBox.classList.remove("fading");
+          }, 150);
+          return;
+        }
+      }
+      render();
+    };
     window.shiftMonth = function(delta) {
       haptic("light");
       let m = state.calMonth + delta;
@@ -1824,13 +2218,15 @@
       if (m > 11) { m = 0; y++; }
       state.calYear = y;
       state.calMonth = m;
-      render();
+      if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
+      else render();
     };
     window.jumpMonth = function(y, m) {
       haptic("light");
       state.calYear = y;
       state.calMonth = m;
-      render();
+      if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
+      else render();
     };
     window.setDate = function(d) {
       if (!d) return;
@@ -1842,7 +2238,8 @@
         state.calMonth = p[1] - 1;
       }
       ensureValidModeAndHours();
-      render();
+      if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
+      else render();
     };
 
     window.shiftStaffMonth = function(delta) {
@@ -2072,12 +2469,30 @@
       }
       haptic("light");
       state.mode = m;
-      render();
+      if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
+      else render();
     };
     window.stepGuests = function(delta) {
       haptic("light");
       state.guests = Math.min(50, Math.max(10, state.guests + delta));
-      render();
+      if (canPatchCalcInPlace_()) {
+        const sl = document.getElementById("guestRangeSlider");
+        if (sl) sl.value = state.guests;
+        refreshGuestDependentUi_();
+      } else {
+        render();
+      }
+    };
+    window.onGuestSliderInput = function(val) {
+      state.guests = Number(val) || 20;
+      if (canPatchCalcInPlace_()) refreshGuestDependentUi_();
+      else render();
+    };
+    window.toggleGuestExtraOpt = function(optKey) {
+      haptic("light");
+      state[optKey] = !state[optKey];
+      if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
+      else render();
     };
     window.toggleHour = function(h) {
       const busyHrs = getBusyHoursForDate(state.date, state.loft);
@@ -2090,7 +2505,8 @@
         state.hours.push(h);
       }
       state.hours.sort((a, b) => ALL_HOUR_SLOTS.indexOf(a) - ALL_HOUR_SLOTS.indexOf(b));
-      render();
+      if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
+      else render();
     };
     window.applyPromo = function() {
       const v = (document.getElementById("promoInp").value || "").trim().toUpperCase();
@@ -2110,7 +2526,8 @@
         haptic("error");
         showToast("Промокод не найден");
       }
-      render();
+      if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
+      else render();
     };
 
     /* Набор PIN-кода в стиле iPhone */
@@ -2434,6 +2851,7 @@
       state.page = pageId;
       state.mobileMenuOpen = false;
       state.lightbox = null;
+      state.heroSlideIdx = 0;
 
       if (pageId === "bogdanka") {
         state.loft = "bogdanka";
@@ -2458,7 +2876,7 @@
         }
       }
 
-      render();
+      renderSitePageSmooth_();
 
       setTimeout(function() {
         if (scrollTargetId) {
@@ -2469,7 +2887,7 @@
           }
         }
         window.scrollTo({ top: 0, behavior: "smooth" });
-      }, 40);
+      }, 30);
     };
 
     window.addEventListener("hashchange", function() {
@@ -2477,24 +2895,35 @@
         window.__skipNextHash = false;
         return;
       }
+      const prevTab = state.tab;
       const r = parseInitialRoute();
       state.tab = r.tab;
       state.page = r.page;
+      state.heroSlideIdx = 0;
       if (r.page === "bogdanka") state.loft = "bogdanka";
       else if (r.page === "tekstil") state.loft = "tekstil";
-      render();
+      if (r.tab === "site" && prevTab === "site" && document.getElementById("pageContentMount")) {
+        renderSitePageSmooth_();
+      } else {
+        render(true);
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    function refreshLightboxMount_() {
+      const m = document.getElementById("lightboxMount");
+      if (m) m.innerHTML = renderLightboxModal();
+      else render();
+    }
     window.openLightbox = function(loftId, idx) {
       haptic("light");
       state.lightbox = { loft: loftId, idx: idx };
-      render();
+      refreshLightboxMount_();
     };
     window.closeLightbox = function() {
       haptic("light");
       state.lightbox = null;
-      render();
+      refreshLightboxMount_();
     };
     window.stepLightbox = function(delta, ev) {
       if (ev) ev.stopPropagation();
@@ -2502,7 +2931,29 @@
       haptic("light");
       const arr = LOFTS[state.lightbox.loft].zones;
       state.lightbox.idx = (state.lightbox.idx + delta + arr.length) % arr.length;
-      render();
+      const zn = arr[state.lightbox.idx] || arr[0];
+      const imgEl = document.getElementById("lbMainImg");
+      const cntEl = document.getElementById("lbCounterTxt");
+      const titEl = document.getElementById("lbTitleTxt");
+      const dscEl = document.getElementById("lbDescTxt");
+      const fbTit = document.getElementById("lbFbTitle");
+      const fbDsc = document.getElementById("lbFbDesc");
+      if (imgEl && cntEl && titEl) {
+        imgEl.style.opacity = "0.2";
+        setTimeout(() => {
+          imgEl.style.display = "";
+          imgEl.src = zn.img;
+          imgEl.alt = zn.name;
+          imgEl.style.opacity = "1";
+          cntEl.textContent = LOFTS[state.lightbox.loft].shortName + " • Зона " + (state.lightbox.idx + 1) + " из " + arr.length;
+          titEl.textContent = zn.name;
+          if (dscEl) dscEl.textContent = zn.d;
+          if (fbTit) fbTit.textContent = zn.name;
+          if (fbDsc) fbDsc.textContent = zn.d;
+        }, 120);
+        return;
+      }
+      refreshLightboxMount_();
     };
     document.addEventListener("keydown", function(e) {
       if (!state.lightbox) return;
@@ -2514,6 +2965,11 @@
     window.toggleFaq = function(idx) {
       haptic("light");
       state.openFaq = state.openFaq === idx ? -1 : idx;
+      const items = document.querySelectorAll(".faq-item");
+      if (items.length) {
+        items.forEach((el, i) => el.classList.toggle("open", i === state.openFaq));
+        return;
+      }
       render();
     };
 
@@ -2550,7 +3006,8 @@
       state.promoCode = codeWord;
       state.promoPct = pctVal;
       showToast("🎁 Промокод " + codeWord + " (−" + pctVal + "%) активирован в калькуляторе!");
-      render();
+      if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
+      else render();
       const el = document.getElementById("calcSection");
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     };
@@ -2579,7 +3036,7 @@
         <div class="lightbox-backdrop" onclick="closeLightbox()">
           <div class="lightbox-box" onclick="event.stopPropagation()">
             <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border-soft);">
-              <div style="font-size:12px;font-weight:800;color:var(--accent-2);">
+              <div id="lbCounterTxt" style="font-size:12px;font-weight:800;color:var(--accent-2);">
                 ${lf.shortName} • Зона ${state.lightbox.idx + 1} из ${lf.zones.length}
               </div>
               <button type="button" class="btn-outline" style="padding:6px 12px;border-radius:10px;" onclick="closeLightbox()">✕ Закрыть</button>
@@ -2587,20 +3044,20 @@
             <div class="lightbox-stage">
               <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:1;">
                 <div style="font-size:36px;margin-bottom:8px;">🏠</div>
-                <div style="font-weight:900;font-size:16px;color:var(--accent-2);">${zn.name}</div>
-                <div style="font-size:12px;color:var(--text-muted);max-width:420px;margin-top:4px;">${zn.d}</div>
+                <div id="lbFbTitle" style="font-weight:900;font-size:16px;color:var(--accent-2);">${zn.name}</div>
+                <div id="lbFbDesc" style="font-size:12px;color:var(--text-muted);max-width:420px;margin-top:4px;">${zn.d}</div>
               </div>
-              <img src="${zn.img}" alt="${zn.name}" onerror="this.style.display='none'" />
+              <img id="lbMainImg" src="${zn.img}" alt="${zn.name}" onerror="this.style.display='none'" />
             </div>
             <div style="padding:16px 18px;">
-              <div style="font-size:16px;font-weight:900;">${zn.name}</div>
-              <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">${zn.d}</div>
+              <div id="lbTitleTxt" style="font-size:16px;font-weight:900;">${zn.name}</div>
+              <div id="lbDescTxt" style="font-size:13px;color:var(--text-muted);margin-top:4px;">${zn.d}</div>
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;">
                 <div style="display:flex;gap:8px;">
                   <button type="button" class="btn-outline" onclick="stepLightbox(-1, event)">‹ Предыдущая</button>
                   <button type="button" class="btn-outline" onclick="stepLightbox(1, event)">Следующая ›</button>
                 </div>
-                <button type="button" class="btn-primary" style="width:auto;margin-top:0;padding:10px 16px;font-size:12.5px;" onclick="state.loft='${state.lightbox.loft}';state.lightbox=null;navigatePage('${state.lightbox.loft}','calcSection');">
+                <button type="button" class="btn-primary" style="width:auto;margin-top:0;padding:10px 16px;font-size:12.5px;" onclick="state.loft='${state.lightbox.loft}';state.lightbox=null;refreshLightboxMount_();navigatePage('${state.lightbox.loft}','calcSection');">
                   Проверить свободные даты зала →
                 </button>
               </div>
@@ -2610,7 +3067,212 @@
       `;
     }
 
-    function renderCalculatorBlock(sectionHeading) {
+    /* === v10 CINEMA VIDEO-FRAGMENT HERO & ZERO-FLICKER SMOOTH ENGINE === */
+    const HERO_REELS = {
+      home: {
+        mp4Primary: "./hero.mp4",
+        mp4Fallback: "./bogdanka.mp4",
+        slides: [
+          { img: "./b1.jpg", caption: "Богдана Хмельницкого, 67 • Open Space 12×10 м (120 м²)" },
+          { img: "./t1.jpg", caption: "Текстильщиков, 8к16 • Банкетный зал с изумрудными диванами" },
+          { img: "./b4.jpg", caption: "Неоновый лаунж • Караоке с проектором и звук 24/7" },
+          { img: "./t4.jpg", caption: "Смежный зал №2 • Космический лаунж «Марс» и PlayStation" }
+        ]
+      },
+      bogdanka: {
+        mp4Primary: "./bogdanka.mp4",
+        mp4Fallback: "./hero.mp4",
+        slides: LOFTS.bogdanka.zones.map(z => ({ img: z.img, caption: "Богданка, 67 • " + z.name }))
+      },
+      tekstil: {
+        mp4Primary: "./tekstil.mp4",
+        mp4Fallback: "./hero.mp4",
+        slides: LOFTS.tekstil.zones.map(z => ({ img: z.img, caption: "Текстильщиков, 8к16 • " + z.name }))
+      }
+    };
+
+    window.jumpCinemaSlide = function(idx) {
+      haptic("light");
+      state.heroSlideIdx = idx;
+      const vid = document.querySelector("#cinemaHeroRoot .cinema-mp4");
+      if (vid && vid.dataset.loadedOk === "1") {
+        if (idx === 0) {
+          vid.classList.add("ready");
+          const p = vid.play && vid.play();
+          if (p && p.catch) p.catch(function() {});
+        } else {
+          vid.classList.remove("ready");
+        }
+      }
+      applyCinemaSlideDom_();
+      restartCinemaReelTimer_();
+    };
+
+    function applyCinemaSlideDom_() {
+      const reelKey = (state.page === "bogdanka" || state.page === "tekstil") ? state.page : "home";
+      const reel = HERO_REELS[reelKey];
+      if (!reel) return;
+      const curIdx = ((state.heroSlideIdx % reel.slides.length) + reel.slides.length) % reel.slides.length;
+      const slideNodes = document.querySelectorAll("#cinemaHeroRoot .cinema-slide");
+      slideNodes.forEach((el, i) => el.classList.toggle("active", i === curIdx));
+
+      const barNodes = document.querySelectorAll("#cinemaHeroRoot .story-bar");
+      barNodes.forEach((bar, i) => {
+        bar.classList.remove("passed", "current");
+        const fill = bar.querySelector(".story-bar-fill");
+        if (fill) {
+          fill.style.animation = "none";
+          void fill.offsetWidth;
+          fill.style.animation = "";
+        }
+        if (i < curIdx) bar.classList.add("passed");
+        else if (i === curIdx) bar.classList.add("current");
+      });
+
+      const capEl = document.getElementById("cinemaLiveCaption");
+      if (capEl && reel.slides[curIdx]) {
+        capEl.textContent = reel.slides[curIdx].caption;
+      }
+    }
+
+    function restartCinemaReelTimer_() {
+      clearInterval(window.__cinemaTimer);
+      window.__cinemaTimer = setInterval(function() {
+        if (state.tab !== "site") return;
+        const heroEl = document.getElementById("cinemaHeroRoot");
+        if (!heroEl) return;
+        const reelKey = (state.page === "bogdanka" || state.page === "tekstil") ? state.page : "home";
+        const reel = HERO_REELS[reelKey];
+        if (!reel || !reel.slides.length) return;
+        state.heroSlideIdx = (state.heroSlideIdx + 1) % reel.slides.length;
+        applyCinemaSlideDom_();
+      }, 5800);
+    }
+
+    window.onHeroVideoLoaded = function(vidEl) {
+      if (!vidEl) return;
+      vidEl.dataset.loadedOk = "1";
+      vidEl.muted = true;
+      const pr = vidEl.play && vidEl.play();
+      if (pr && pr.catch) pr.catch(function() {});
+      vidEl.classList.add("ready");
+    };
+    window.onHeroVideoError = function(vidEl, fallbackSrc) {
+      if (!vidEl) return;
+      if (fallbackSrc && !vidEl.dataset.triedFallback) {
+        vidEl.dataset.triedFallback = "1";
+        vidEl.src = fallbackSrc;
+        vidEl.load();
+      } else {
+        vidEl.style.display = "none";
+      }
+    };
+
+    function renderCinemaMediaBackground_(reelKey) {
+      const reel = HERO_REELS[reelKey] || HERO_REELS.home;
+      const curIdx = ((state.heroSlideIdx % reel.slides.length) + reel.slides.length) % reel.slides.length;
+      return `
+        <div class="cinema-media-layer">
+          ${reel.slides.map((sl, i) => `
+            <div class="cinema-slide ${i === curIdx ? 'active' : ''}">
+              <img src="${sl.img}" alt="${escAttr(sl.caption)}" onerror="this.style.display='none'" />
+            </div>
+          `).join("")}
+          <video
+            class="cinema-mp4"
+            src="${reel.mp4Primary}"
+            autoplay
+            loop
+            muted
+            playsinline
+            webkit-playsinline
+            preload="metadata"
+            onloadeddata="onHeroVideoLoaded(this)"
+            onerror="onHeroVideoError(this, '${reel.mp4Fallback || ''}')"
+          ></video>
+          <div class="cinema-bokeh-a"></div>
+          <div class="cinema-bokeh-b"></div>
+          <div class="cinema-vignette"></div>
+        </div>
+        <div class="cinema-top-hud">
+          <div class="story-bars">
+            ${reel.slides.map((_, i) => `
+              <button type="button" aria-label="Кадр ${i+1}" class="story-bar ${i < curIdx ? 'passed' : (i === curIdx ? 'current' : '')}" onclick="jumpCinemaSlide(${i})">
+                <span class="story-bar-fill"></span>
+              </button>
+            `).join("")}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="live-reel-pill">
+              <span class="rec-dot"></span>
+              <span id="cinemaLiveCaption">${reel.slides[curIdx].caption}</span>
+            </div>
+            <span class="status-pill"><span class="status-dot"></span> Живое расписание 2026–2027</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCalcSummaryInnerHtml_() {
+      const c = calc();
+      const lf = LOFTS[state.loft];
+      const fullBusy = isFullDayBusy(state.date, state.loft);
+      const perGuest = Math.max(1, Math.round(c.total / Math.max(1, state.guests)));
+
+      return `
+        <div style="border-bottom:1px solid var(--border-soft);padding-bottom:10px;margin-bottom:10px;">
+          <div style="font-size:10px;font-weight:800;color:var(--accent-2);text-transform:uppercase;">${c.r.label}</div>
+          <div style="font-size:17px;font-weight:900;margin-top:2px;">${lf.shortName} • ${fmtDateRu(state.date)}</div>
+        </div>
+
+        <div class="row"><span>Аренда (${state.mode==='daily'?'Сутки 16:00–04:00':(c.hrs+' ч • '+formatHourlyRangeLabel())}):</span><strong>${fmt(c.base)} ₽</strong></div>
+        <div class="row"><span>Гости (${state.guests} чел.):</span><strong>${c.gExtra>0?'+'+fmt(c.gExtra)+' ₽':'0 ₽'}</strong></div>
+        ${c.hookahRub>0 ? `<div class="row"><span>Кальян:</span><strong>+${fmt(c.hookahRub)} ₽</strong></div>` : ``}
+        ${c.techRub>0 ? `<div class="row"><span>Технический час:</span><strong>+${fmt(c.techRub)} ₽</strong></div>` : ``}
+        ${state.promoPct>0 ? `<div class="row" style="color:var(--emerald);font-weight:800;"><span>Промокод ${escAttr(state.promoCode)} (−${state.promoPct}%):</span><span>−${fmt(c.disc)} ₽</span></div>` : ``}
+
+        <div style="font-size:11px;color:#82D8AE;padding:9px 0;border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);margin:9px 0;">
+          <div>✓ Караоке, PlayStation, свет, посуда и уборка — 0 ₽</div>
+          <div>✓ Своя еда и напитки (0 ₽ пробковый сбор), 24/7</div>
+          ${state.loft==='bogdanka' ? `<div>✓ Мангальная зона во дворе + шампуры — 0 ₽</div>` : `<div>✓ 2 смежных зала: банкетный + лаунж «Марс»</div>`}
+        </div>
+
+        <div style="display:flex;gap:7px;margin:10px 0;">
+          <input id="promoInp" class="input" style="margin-top:0;text-transform:uppercase;padding:11px 13px;" placeholder="Промокод (например ЁЛКА)" value="${escAttr(state.promoCode)}" oninput="state.promoCode=this.value" />
+          <button type="button" class="btn-outline" style="padding:0 16px;color:var(--accent-2);border-color:var(--border-strong);border-radius:16px;" onclick="applyPromo()">ОК</button>
+        </div>
+
+        <div class="subcard" style="padding:13px;">
+          <div class="row" style="margin:0;"><span style="font-weight:900;">ИТОГО АРЕНДА:</span><span style="font-size:23px;font-weight:900;color:var(--accent-2);">${fmt(c.total)} ₽</span></div>
+          <div class="per-guest-pill">
+            <span>💎 Выгода на ${state.guests} гостей:</span>
+            <span>~${fmt(perGuest)} ₽ / чел.</span>
+          </div>
+          <div class="row" style="margin-top:10px;"><span>Предоплата для брони:</span><strong>${fmt(CONFIG.PREPAYMENT_RUB)} ₽</strong></div>
+          <div class="row"><span>Остаток при заезде:</span><strong>${fmt(c.rest)} ₽</strong></div>
+          <div class="row" style="color:var(--text-muted);font-size:11px;"><span>Возвратный залог при заезде:</span><span>${fmt(CONFIG.DEPOSIT_RUB)} ₽</span></div>
+        </div>
+
+        <form onsubmit="submitBooking(event)">
+          <input class="input" placeholder="Ваше имя" value="${escAttr(state.name)}" oninput="state.name=this.value" required />
+          <input class="input" type="tel" placeholder="Телефон (+7 999 000-0000)" value="${escAttr(state.phone)}" oninput="state.phone=this.value" required />
+          <div class="seg-bar" style="margin-top:9px;">
+            ${["Telegram","WhatsApp","MAX","VK"].map(ch => `
+              <button type="button" class="seg-btn ${state.channel===ch?'active':''}" onclick="haptic('light');state.channel='${ch}';if(canPatchCalcInPlace_()){refreshCalcAndFinder_();}else{render();}">${ch}</button>
+            `).join("")}
+          </div>
+          <input class="input" placeholder="Повод праздника / комментарий" value="${escAttr(state.comment)}" oninput="state.comment=this.value" />
+          <button type="submit" class="btn-primary" ${fullBusy?'disabled':''}>${fullBusy ? 'Дата занята — выберите другую' : 'Забронировать дату →'}</button>
+        </form>
+
+        <div class="chat-grid" style="margin-top:12px;">
+          <button type="button" class="btn-outline" style="color:var(--accent-2);" onclick="sendToChat('Telegram')">Написать в Telegram</button>
+          <button type="button" class="btn-outline" style="color:#82D8AE;" onclick="sendToChat('WhatsApp')">Написать в WhatsApp</button>
+        </div>
+      `;
+    }
+
+    function renderCalculatorInnerHtml_(sectionHeading) {
       const c = calc();
       const lf = LOFTS[state.loft];
       const fullBusy = isFullDayBusy(state.date, state.loft);
@@ -2619,175 +3281,128 @@
       const other = state.loft === "bogdanka" ? "tekstil" : "bogdanka";
       const otherFree = !isFullDayBusy(state.date, other) && getBusyHoursForDate(state.date, other).length === 0;
       const calHtml = buildDaysGrid(state.calYear, state.calMonth, state.loft, state.date, "setDate");
-      const perGuest = Math.max(1, Math.round(c.total / Math.max(1, state.guests)));
 
       return `
-        <div class="card" id="calcSection" style="padding:20px;">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-            <div>
-              <div class="status-pill"><span class="status-dot"></span> Живое расписание 2026–2027</div>
-              <h2 style="margin-top:6px;">${sectionHeading || "Онлайн-калькулятор и свободные даты"}</h2>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div>
+            <div class="status-pill"><span class="status-dot"></span> Живое расписание 2026–2027</div>
+            <h2 style="margin-top:6px;">${sectionHeading || window.__lastCalcHeading || "Онлайн-калькулятор и свободные даты"}</h2>
+          </div>
+          ${isMiniOnly ? `
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-outline" style="padding:8px 11px;" onclick="state.tab='site';state.page='home';render(true);">📸 О залах</button>
+              <a href="https://t.me/${CONFIG.TG_USERNAME}" target="_blank" class="btn-outline" style="color:var(--accent-2);padding:8px 11px;">@${CONFIG.TG_USERNAME}</a>
             </div>
-            ${isMiniOnly ? `
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="btn-outline" style="padding:8px 11px;" onclick="state.tab='site';state.page='home';render();">📸 О залах</button>
-                <a href="https://t.me/${CONFIG.TG_USERNAME}" target="_blank" class="btn-outline" style="color:var(--accent-2);padding:8px 11px;">@${CONFIG.TG_USERNAME}</a>
+          ` : ``}
+        </div>
+
+        <div class="loft-cards">
+          <button type="button" class="loft-pick ${state.loft==='bogdanka'?'active-bog':''}" onclick="setLoft('bogdanka')">
+            <div style="font-size:10px;font-weight:800;color:var(--accent-2);">🟧 ЛОФТ 1 • 120 М²</div>
+            <div style="font-size:13px;font-weight:900;margin-top:3px;">Б. Хмельницкого, 67</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">Open Space + Мангал 0 ₽</div>
+          </button>
+          <button type="button" class="loft-pick ${state.loft==='tekstil'?'active-tek':''}" onclick="setLoft('tekstil')">
+            <div style="font-size:10px;font-weight:800;color:var(--emerald);">🟩 ЛОФТ 2 • 120 М²</div>
+            <div style="font-size:13px;font-weight:900;margin-top:3px;">Текстильщиков, 8к16</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">2 зала + Лаунж «Марс»</div>
+          </button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="cal-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <button type="button" class="btn-outline" style="padding:6px 13px;font-size:15px;border-radius:12px;" onclick="shiftMonth(-1)">‹</button>
+                <strong style="font-size:14px;color:var(--accent-2);letter-spacing:0.03em;">${MONTH_NAMES_RU[state.calMonth]} ${state.calYear}</strong>
+                <button type="button" class="btn-outline" style="padding:6px 13px;font-size:15px;border-radius:12px;" onclick="shiftMonth(1)">›</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;justify-content:center;">
+                ${buildQuickMonthsHtml(state.calYear, state.calMonth, "jumpMonth")}
+              </div>
+              <div class="cal-weekdays"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
+              <div class="cal-grid">${calHtml}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:10.5px;color:var(--text-muted);justify-content:center;">
+                <span>⬜ Свободно (цена суток)</span>
+                <span style="color:var(--accent-2);">🟨 Часы (доступна почасовая)</span>
+                <span style="opacity:0.65;">⬛ Занято</span>
+              </div>
+            </div>
+
+            ${fullBusy ? `
+              <div class="subcard" style="margin-top:12px;border-color:rgba(204,98,51,0.55);background:rgba(204,98,51,0.13);">
+                <div style="font-weight:800;font-size:13px;color:var(--accent-2);">На ${fmtDateRu(state.date)} зал «${lf.shortName}» уже занят.</div>
+                ${otherFree ? `<button type="button" class="btn-primary" style="margin-top:9px;padding:11px;" onclick="setLoft('${other}')">Переключить на свободный: ${LOFTS[other].shortName} →</button>` : ``}
               </div>
             ` : ``}
-          </div>
 
-          <div class="loft-cards">
-            <button type="button" class="loft-pick ${state.loft==='bogdanka'?'active-bog':''}" onclick="setLoft('bogdanka')">
-              <div style="font-size:10px;font-weight:800;color:var(--accent-2);">🟧 ЛОФТ 1 • 120 М²</div>
-              <div style="font-size:13px;font-weight:900;margin-top:3px;">Б. Хмельницкого, 67</div>
-              <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">Open Space + Мангал 0 ₽</div>
-            </button>
-            <button type="button" class="loft-pick ${state.loft==='tekstil'?'active-tek':''}" onclick="setLoft('tekstil')">
-              <div style="font-size:10px;font-weight:800;color:var(--emerald);">🟩 ЛОФТ 2 • 120 М²</div>
-              <div style="font-size:13px;font-weight:900;margin-top:3px;">Текстильщиков, 8к16</div>
-              <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">2 зала + Лаунж «Марс»</div>
-            </button>
-          </div>
-
-          <div class="grid-2">
-            <div>
-              <div class="cal-box">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                  <button type="button" class="btn-outline" style="padding:6px 13px;font-size:15px;border-radius:12px;" onclick="shiftMonth(-1)">‹</button>
-                  <strong style="font-size:14px;color:var(--accent-2);letter-spacing:0.03em;">${MONTH_NAMES_RU[state.calMonth]} ${state.calYear}</strong>
-                  <button type="button" class="btn-outline" style="padding:6px 13px;font-size:15px;border-radius:12px;" onclick="shiftMonth(1)">›</button>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;justify-content:center;">
-                  ${buildQuickMonthsHtml(state.calYear, state.calMonth, "jumpMonth")}
-                </div>
-                <div class="cal-weekdays"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
-                <div class="cal-grid">${calHtml}</div>
-                <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:10.5px;color:var(--text-muted);justify-content:center;">
-                  <span>⬜ Свободно (цена суток)</span>
-                  <span style="color:var(--accent-2);">🟨 Часы (доступна почасовая)</span>
-                  <span style="opacity:0.65;">⬛ Занято</span>
-                </div>
+            ${partBusy ? `
+              <div class="subcard" style="margin-top:12px;border-color:rgba(226,165,95,0.45);">
+                <div style="font-weight:800;font-size:12px;color:var(--accent-2);">На ${fmtDateRu(state.date)} часть часов занята (+2 ч уборка).</div>
+                <div style="color:var(--text-muted);font-size:12px;margin-top:3px;">Доступны свободные часы ниже${otherFree ? ` или полные сутки во втором зале:` : `.`}</div>
+                ${otherFree ? `<button type="button" class="btn-outline" style="margin-top:8px;width:100%;border-color:var(--accent-2);color:var(--accent-2);" onclick="setLoft('${other}');setMode('daily');">Свободен на сутки: ${LOFTS[other].shortName} →</button>` : ``}
               </div>
+            ` : ``}
 
-              ${fullBusy ? `
-                <div class="subcard" style="margin-top:12px;border-color:rgba(204,98,51,0.55);background:rgba(204,98,51,0.13);">
-                  <div style="font-weight:800;font-size:13px;color:var(--accent-2);">На ${fmtDateRu(state.date)} зал «${lf.shortName}» уже занят.</div>
-                  ${otherFree ? `<button type="button" class="btn-primary" style="margin-top:9px;padding:11px;" onclick="setLoft('${other}')">Переключить на свободный: ${LOFTS[other].shortName} →</button>` : ``}
-                </div>
-              ` : ``}
+            <div class="seg-bar" style="margin-top:12px;">
+              <button type="button" class="seg-btn ${state.mode==='daily'?'active':''}" ${partBusy?'disabled':''} onclick="setMode('daily')">
+                🌙 Сутки • ${partBusy ? 'занято' : (fmt(c.r.daily) + ' ₽')}
+              </button>
+              <button type="button" class="seg-btn ${state.mode==='hourly'?'active':''}" onclick="setMode('hourly')">
+                ⏰ Почасовая • ${fmt(c.r.hour)} ₽/ч
+              </button>
+            </div>
 
-              ${partBusy ? `
-                <div class="subcard" style="margin-top:12px;border-color:rgba(226,165,95,0.45);">
-                  <div style="font-weight:800;font-size:12px;color:var(--accent-2);">На ${fmtDateRu(state.date)} часть часов занята (+2 ч уборка).</div>
-                  <div style="color:var(--text-muted);font-size:12px;margin-top:3px;">Доступны свободные часы ниже${otherFree ? ` или полные сутки во втором зале:` : `.`}</div>
-                  ${otherFree ? `<button type="button" class="btn-outline" style="margin-top:8px;width:100%;border-color:var(--accent-2);color:var(--accent-2);" onclick="setLoft('${other}');setMode('daily');">Свободен на сутки: ${LOFTS[other].shortName} →</button>` : ``}
-                </div>
-              ` : ``}
-
-              <div class="seg-bar" style="margin-top:12px;">
-                <button type="button" class="seg-btn ${state.mode==='daily'?'active':''}" ${partBusy?'disabled':''} onclick="setMode('daily')">
-                  🌙 Сутки • ${partBusy ? 'занято' : (fmt(c.r.daily) + ' ₽')}
-                </button>
-                <button type="button" class="seg-btn ${state.mode==='hourly'?'active':''}" onclick="setMode('hourly')">
-                  ⏰ Почасовая • ${fmt(c.r.hour)} ₽/ч
-                </button>
-              </div>
-
-              ${state.mode === "hourly" ? `
-                <div class="cal-box" style="margin-top:12px;">
-                  <div style="font-size:12px;font-weight:800;">Выберите часы (от 3 ч • <span style="color:var(--accent-2);">${formatHourlyRangeLabel()}</span>):</div>
-                  <div class="hours-grid">
-                    ${ALL_HOUR_SLOTS.map(h => {
-                      const isOcc = busyHrs.indexOf(h) !== -1;
-                      const isAct = !isOcc && state.hours.indexOf(h) !== -1;
-                      return `<button type="button" ${isOcc?'disabled':''} class="hour-btn ${isOcc?'busy-hour':(isAct?'active':'')}" onclick="toggleHour(${h})">${String(h).padStart(2,'0')}:00</button>`;
-                    }).join("")}
-                  </div>
-                  ${c.suggestDaily ? `<button type="button" class="btn-primary" style="margin-top:10px;padding:10px;font-size:12px;" onclick="setMode('daily')">Выгоднее пакет «Сутки» за ${fmt(c.r.daily)} ₽ — переключить</button>` : ``}
-                </div>
-              ` : ``}
-
+            ${state.mode === "hourly" ? `
               <div class="cal-box" style="margin-top:12px;">
-                <div class="row" style="margin:0 0 8px;">
-                  <span style="font-weight:800;font-size:13px;">Гостей (до ${CONFIG.GUESTS_FREE_LIMIT} — 0 ₽):</span>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <button type="button" class="stepper-btn" onclick="stepGuests(-1)">−</button>
-                    <strong style="color:var(--accent-2);font-size:15px;min-width:54px;text-align:center;">${state.guests} чел.</strong>
-                    <button type="button" class="stepper-btn" onclick="stepGuests(1)">+</button>
-                  </div>
+                <div style="font-size:12px;font-weight:800;">Выберите часы (от 3 ч • <span style="color:var(--accent-2);">${formatHourlyRangeLabel()}</span>):</div>
+                <div class="hours-grid">
+                  ${ALL_HOUR_SLOTS.map(h => {
+                    const isOcc = busyHrs.indexOf(h) !== -1;
+                    const isAct = !isOcc && state.hours.indexOf(h) !== -1;
+                    return `<button type="button" ${isOcc?'disabled':''} class="hour-btn ${isOcc?'busy-hour':(isAct?'active':'')}" onclick="toggleHour(${h})">${String(h).padStart(2,'0')}:00</button>`;
+                  }).join("")}
                 </div>
-                <input type="range" class="range-slider" min="10" max="50" value="${state.guests}" oninput="state.guests=Number(this.value);render();" />
-                <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px;">
-                  <div class="toggle-pill ${state.hookah?'on':''}" onclick="haptic('light');state.hookah=!state.hookah;render();">
-                    <span>💨 Кальян с углями (+${fmt(CONFIG.HOOKAH_RUB)} ₽)</span>
-                    <span class="ios-switch"></span>
-                  </div>
-                  <div class="toggle-pill ${state.techHour?'on':''}" onclick="haptic('light');state.techHour=!state.techHour;render();">
-                    <span>🔧 Тех. час декораторам (+${fmt(Math.round(c.r.hour*0.5))} ₽)</span>
-                    <span class="ios-switch"></span>
-                  </div>
+                ${c.suggestDaily ? `<button type="button" class="btn-primary" style="margin-top:10px;padding:10px;font-size:12px;" onclick="setMode('daily')">Выгоднее пакет «Сутки» за ${fmt(c.r.daily)} ₽ — переключить</button>` : ``}
+              </div>
+            ` : ``}
+
+            <div class="cal-box" style="margin-top:12px;">
+              <div class="row" style="margin:0 0 8px;">
+                <span style="font-weight:800;font-size:13px;">Гостей (до ${CONFIG.GUESTS_FREE_LIMIT} — 0 ₽):</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button type="button" class="stepper-btn" onclick="stepGuests(-1)">−</button>
+                  <strong id="calcGuestsLabel" style="color:var(--accent-2);font-size:15px;min-width:54px;text-align:center;">${state.guests} чел.</strong>
+                  <button type="button" class="stepper-btn" onclick="stepGuests(1)">+</button>
+                </div>
+              </div>
+              <input id="guestRangeSlider" type="range" class="range-slider" min="10" max="50" value="${state.guests}" oninput="onGuestSliderInput(this.value)" />
+              <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px;">
+                <div class="toggle-pill ${state.hookah?'on':''}" onclick="toggleGuestExtraOpt('hookah')">
+                  <span>💨 Кальян с углями (+${fmt(CONFIG.HOOKAH_RUB)} ₽)</span>
+                  <span class="ios-switch"></span>
+                </div>
+                <div class="toggle-pill ${state.techHour?'on':''}" onclick="toggleGuestExtraOpt('techHour')">
+                  <span>🔧 Тех. час декораторам (+${fmt(Math.round(c.r.hour*0.5))} ₽)</span>
+                  <span class="ios-switch"></span>
                 </div>
               </div>
             </div>
+          </div>
 
-            <div class="concrete-summary">
-              <div style="border-bottom:1px solid var(--border-soft);padding-bottom:10px;margin-bottom:10px;">
-                <div style="font-size:10px;font-weight:800;color:var(--accent-2);text-transform:uppercase;">${c.r.label}</div>
-                <div style="font-size:17px;font-weight:900;margin-top:2px;">${lf.shortName} • ${fmtDateRu(state.date)}</div>
-              </div>
-
-              <div class="row"><span>Аренда (${state.mode==='daily'?'Сутки 16:00–04:00':(c.hrs+' ч • '+formatHourlyRangeLabel())}):</span><strong>${fmt(c.base)} ₽</strong></div>
-              <div class="row"><span>Гости (${state.guests} чел.):</span><strong>${c.gExtra>0?'+'+fmt(c.gExtra)+' ₽':'0 ₽'}</strong></div>
-              ${c.hookahRub>0 ? `<div class="row"><span>Кальян:</span><strong>+${fmt(c.hookahRub)} ₽</strong></div>` : ``}
-              ${c.techRub>0 ? `<div class="row"><span>Технический час:</span><strong>+${fmt(c.techRub)} ₽</strong></div>` : ``}
-              ${state.promoPct>0 ? `<div class="row" style="color:var(--emerald);font-weight:800;"><span>Промокод ${state.promoCode} (−${state.promoPct}%):</span><span>−${fmt(c.disc)} ₽</span></div>` : ``}
-
-              <div style="font-size:11px;color:#82D8AE;padding:9px 0;border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);margin:9px 0;">
-                <div>✓ Караоке, PlayStation, свет, посуда и уборка — 0 ₽</div>
-                <div>✓ Своя еда и напитки (0 ₽ пробковый сбор), 24/7</div>
-                ${state.loft==='bogdanka' ? `<div>✓ Мангальная зона во дворе + шампуры — 0 ₽</div>` : `<div>✓ 2 смежных зала: банкетный + лаунж «Марс»</div>`}
-              </div>
-
-              <div style="display:flex;gap:7px;margin:10px 0;">
-                <input id="promoInp" class="input" style="margin-top:0;text-transform:uppercase;padding:11px 13px;" placeholder="Промокод (например ЁЛКА)" value="${state.promoCode}" />
-                <button type="button" class="btn-outline" style="padding:0 16px;color:var(--accent-2);border-color:var(--border-strong);border-radius:16px;" onclick="applyPromo()">ОК</button>
-              </div>
-
-              <div class="subcard" style="padding:13px;">
-                <div class="row" style="margin:0;"><span style="font-weight:900;">ИТОГО АРЕНДА:</span><span style="font-size:23px;font-weight:900;color:var(--accent-2);">${fmt(c.total)} ₽</span></div>
-                <div class="per-guest-pill">
-                  <span>💎 Выгода на ${state.guests} гостей:</span>
-                  <span>~${fmt(perGuest)} ₽ / чел.</span>
-                </div>
-                <div class="row" style="margin-top:10px;"><span>Предоплата для брони:</span><strong>${fmt(CONFIG.PREPAYMENT_RUB)} ₽</strong></div>
-                <div class="row"><span>Остаток при заезде:</span><strong>${fmt(c.rest)} ₽</strong></div>
-                <div class="row" style="color:var(--text-muted);font-size:11px;"><span>Возвратный залог при заезде:</span><span>${fmt(CONFIG.DEPOSIT_RUB)} ₽</span></div>
-              </div>
-
-              <form onsubmit="submitBooking(event)">
-                <input class="input" placeholder="Ваше имя" value="${state.name}" oninput="state.name=this.value" required />
-                <input class="input" type="tel" placeholder="Телефон (+7 999 000-0000)" value="${state.phone}" oninput="state.phone=this.value" required />
-                <div class="seg-bar" style="margin-top:9px;">
-                  ${["Telegram","WhatsApp","MAX","VK"].map(ch => `
-                    <button type="button" class="seg-btn ${state.channel===ch?'active':''}" onclick="haptic('light');state.channel='${ch}';render();">${ch}</button>
-                  `).join("")}
-                </div>
-                <input class="input" placeholder="Повод праздника / комментарий" value="${state.comment}" oninput="state.comment=this.value" />
-                <button type="submit" class="btn-primary" ${fullBusy?'disabled':''}>${fullBusy ? 'Дата занята — выберите другую' : 'Забронировать дату →'}</button>
-              </form>
-
-              <div class="chat-grid" style="margin-top:12px;">
-                <button type="button" class="btn-outline" style="color:var(--accent-2);" onclick="sendToChat('Telegram')">Написать в Telegram</button>
-                <button type="button" class="btn-outline" style="color:#82D8AE;" onclick="sendToChat('WhatsApp')">Написать в WhatsApp</button>
-              </div>
-            </div>
+          <div class="concrete-summary" id="calcSummaryMount">
+            ${renderCalcSummaryInnerHtml_()}
           </div>
         </div>
       `;
     }
 
-    /* --- СТРАНИЦА 1: ГЛАВНАЯ (ВИТРИНА СЕТИ SD LOFT) --- */
-    function renderHomePage() {
+    function renderCalculatorBlock(sectionHeading) {
+      window.__lastCalcHeading = sectionHeading || "Онлайн-калькулятор и свободные даты";
+      return `<div class="card reveal-card is-visible" id="calcSection" style="padding:20px;">${renderCalculatorInnerHtml_(window.__lastCalcHeading)}</div>`;
+    }
+
+    function renderFinderWidgetInner_() {
       const peakDates = getUpcomingPeakDates(5);
       function renderFinderHallCard(loftKey, badgeEmoji, accentColor) {
         const lf = LOFTS[loftKey];
@@ -2824,7 +3439,7 @@
               <div style="font-size:11.5px;color:var(--text-muted);">Час: <strong>${fmt(rt.hour)} ₽</strong></div>
             </div>
             <div class="chat-grid" style="margin-top:2px;">
-              <button type="button" class="btn-outline" onclick="navigatePage('${loftKey}')">О зале и фото</button>
+              <button type="button" class="btn-outline" onclick="navigatePage('${loftKey}')">Видеотур и фото</button>
               <button type="button" class="btn-primary" style="margin-top:0;padding:10px 12px;font-size:12.5px;" ${fullBusy ? `onclick="navigatePage('${loftKey}','calcSection')"` : `onclick="bookFromFinder('${loftKey}','${partBusy?'hourly':'daily'}')"`}>
                 ${fullBusy ? 'Другие даты →' : 'Забронировать →'}
               </button>
@@ -2833,67 +3448,177 @@
         `;
       }
 
+      return `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div style="font-size:11px;font-weight:900;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.04em;">⚡ Подбор свободного зала за 5 секунд</div>
+            <div style="font-size:15px;font-weight:900;margin-top:2px;">Проверьте вашу дату сразу по двум площадкам:</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${peakDates.map(pd => `
+              <button type="button" class="nav-btn ${state.date===pd.iso?'active':''}" style="border:1px solid var(--border-soft);padding:6px 10px;font-size:11px;" onclick="setDate('${pd.iso}')">${pd.lbl}</button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="chat-grid" style="margin-top:12px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);">Выберите любую дату:</div>
+            <input type="date" class="input" style="margin-top:4px;padding:10px 12px;" value="${state.date}" onchange="setDate(this.value)" />
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);">Количество гостей:</div>
+            <div class="subcard" style="margin-top:4px;padding:7px 12px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;">
+              <button type="button" class="stepper-btn" onclick="stepGuests(-2)">−</button>
+              <strong id="finderGuestsLabel" style="color:var(--accent-2);font-size:15px;">${state.guests} чел.</strong>
+              <button type="button" class="stepper-btn" onclick="stepGuests(2)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="finder-grid">
+          ${renderFinderHallCard("bogdanka", "🟧 ЛОФТ НА БОГДАНКЕ", "var(--accent-2)")}
+          ${renderFinderHallCard("tekstil", "🟩 ЛОФТ В ТЕКСТИЛЬЩИКАХ", "var(--emerald)")}
+        </div>
+      `;
+    }
+
+    function refreshGuestDependentUi_() {
+      const g1 = document.getElementById("calcGuestsLabel");
+      if (g1) g1.textContent = state.guests + " чел.";
+      const sumMount = document.getElementById("calcSummaryMount");
+      if (sumMount) sumMount.innerHTML = renderCalcSummaryInnerHtml_();
+      const finderMount = document.getElementById("finderWidgetMount");
+      if (finderMount) finderMount.innerHTML = renderFinderWidgetInner_();
+      updateFloatingBarText_();
+    }
+
+    function refreshCalcAndFinder_() {
+      const calcEl = document.getElementById("calcSection");
+      if (calcEl) calcEl.innerHTML = renderCalculatorInnerHtml_(window.__lastCalcHeading);
+      const finderMount = document.getElementById("finderWidgetMount");
+      if (finderMount) finderMount.innerHTML = renderFinderWidgetInner_();
+      updateFloatingBarText_();
+    }
+
+    function updateFloatingBarText_() {
+      const flPrice = document.getElementById("floatingPerGuestTxt");
+      if (flPrice) {
+        const c = calc();
+        const pg = Math.max(1, Math.round(c.total / Math.max(1, state.guests)));
+        flPrice.textContent = "от ~" + fmt(pg) + " ₽ / чел. • " + fmtDateRu(state.date);
+      }
+    }
+
+    function initScrollObservers_() {
+      try {
+        if (window.__revealObs) window.__revealObs.disconnect();
+        const cards = document.querySelectorAll(".reveal-card:not(.is-visible)");
+        if ("IntersectionObserver" in window) {
+          window.__revealObs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(en) {
+              if (en.isIntersecting) {
+                en.target.classList.add("is-visible");
+                window.__revealObs.unobserve(en.target);
+              }
+            });
+          }, { threshold: 0.07, rootMargin: "0px 0px -30px 0px" });
+          cards.forEach(c => window.__revealObs.observe(c));
+
+          if (window.__calcVisObs) window.__calcVisObs.disconnect();
+          const calcSec = document.getElementById("calcSection");
+          if (calcSec) {
+            window.__calcVisObs = new IntersectionObserver(function(entries) {
+              state.calcInView = entries[0] && entries[0].isIntersecting;
+              syncFloatingBarVisibility_();
+            }, { threshold: 0.08 });
+            window.__calcVisObs.observe(calcSec);
+          } else {
+            state.calcInView = false;
+            syncFloatingBarVisibility_();
+          }
+        } else {
+          cards.forEach(c => c.classList.add("is-visible"));
+        }
+        setTimeout(() => {
+          document.querySelectorAll(".reveal-card").forEach(c => c.classList.add("is-visible"));
+        }, 900);
+      } catch (_) {
+        document.querySelectorAll(".reveal-card").forEach(c => c.classList.add("is-visible"));
+      }
+    }
+
+    function syncFloatingBarVisibility_() {
+      const bar = document.getElementById("floatingBookBar");
+      if (!bar) return;
+      const show = state.tab === "site" && state.scrolledDown && !state.calcInView;
+      bar.classList.toggle("visible", Boolean(show));
+    }
+
+    window.addEventListener("scroll", function() {
+      const isDown = (window.scrollY || document.documentElement.scrollTop || 0) > 340;
+      if (isDown !== state.scrolledDown) {
+        state.scrolledDown = isDown;
+        syncFloatingBarVisibility_();
+      }
+    }, { passive: true });
+
+    window.jumpToBookingFromBar = function() {
+      haptic("light");
+      const calcSec = document.getElementById("calcSection");
+      if (calcSec) {
+        calcSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        navigatePage("prices", "calcSection");
+      }
+    };
+
+    /* --- СТРАНИЦА 1: ГЛАВНАЯ (КИНО-ОБЛОЖКА С ВИДЕО + ЭКСПРЕСС-ПОДБОР + ВИТРИНА) --- */
+    function renderHomePage() {
       const bRates = CONFIG.BASE_RATES.bogdanka;
       const tRates = CONFIG.BASE_RATES.tekstil;
 
       return `
-        <!-- 1. HERO + БЫСТРЫЙ ПОДБОР СВОБОДНОГО ЗАЛА -->
-        <section class="card">
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <span class="badge">🔥 Живое расписание 2026–2027</span>
-            <span class="status-pill"><span class="status-dot"></span> Чебоксары • 2 зала по 120 м²</span>
-          </div>
-          <h1>Аренда стильных пространств <span style="color:var(--accent-2);">SD LOFT</span> для ваших главных событий</h1>
-          <p class="muted" style="max-width:800px;font-size:14px;">
-            Два полностью оборудованных лофта по 120 м² только для вашей компании — без чужих гостей, пробковых сборов и ограничений по шуму. Проектор с караоке, PlayStation, клубный свет, посуда и уборка после вечеринки уже включены в цену!
-          </p>
+        <!-- 1. CINEMA VIDEO-FRAGMENT HERO -->
+        <section class="cinema-hero" id="cinemaHeroRoot">
+          ${renderCinemaMediaBackground_("home")}
+          <div class="cinema-content">
+            <span class="badge" style="background:rgba(16,14,12,0.65);backdrop-filter:blur(10px);">✨ Приватные лофты Чебоксар • Без чужих гостей</span>
+            <h1 style="max-width:780px;text-shadow:0 8px 28px rgba(0,0,0,0.65);margin-top:12px;">
+              Сеть атмосферных пространств <span style="color:var(--accent-2);">SD LOFT</span> для ярких праздников и вечеринок
+            </h1>
+            <p style="max-width:700px;font-size:14.5px;color:#EAE2D7;text-shadow:0 2px 14px rgba(0,0,0,0.7);">
+              Два полностью укомплектованных зала по 120 м²: мощный звук, караоке на большом экране проектора, PlayStation, клубный свет, посуда и уборка после отдыха уже включены в цену!
+            </p>
 
-          <div class="utp-grid">
-            <div class="utp-item"><div class="utp-val">0 ₽</div><div class="utp-lbl">Пробковый сбор (своя еда и напитки)</div></div>
-            <div class="utp-item"><div class="utp-val">2 × 120 м²</div><div class="utp-lbl">Два просторных зала (10–50 гостей)</div></div>
-            <div class="utp-item"><div class="utp-val">Караоке + PS</div><div class="utp-lbl">Проектор, звук и свет без доплат</div></div>
-            <div class="utp-item"><div class="utp-val">Шумим 24/7</div><div class="utp-lbl">Нежилые здания без соседей</div></div>
-          </div>
-
-          <!-- Экспресс-проверка даты по обоим залам -->
-          <div class="subcard" style="padding:18px;border-color:rgba(226,165,95,0.28);">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-              <div>
-                <div style="font-size:11px;font-weight:900;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.04em;">⚡ Подбор свободного зала за 5 секунд</div>
-                <div style="font-size:15px;font-weight:900;margin-top:2px;">Проверьте вашу дату сразу по двум площадкам:</div>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                ${peakDates.map(pd => `
-                  <button type="button" class="nav-btn ${state.date===pd.iso?'active':''}" style="border:1px solid var(--border-soft);padding:6px 10px;font-size:11px;" onclick="setDate('${pd.iso}')">${pd.lbl}</button>
-                `).join("")}
-              </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
+              <button type="button" class="btn-primary" style="width:auto;margin-top:0;padding:14px 22px;" onclick="document.getElementById('finderSectionCard').scrollIntoView({behavior:'smooth'})">
+                ⚡ Проверить свободную дату →
+              </button>
+              <button type="button" class="btn-outline" style="background:rgba(18,15,13,0.75);backdrop-filter:blur(12px);padding:13px 18px;border-color:rgba(226,165,95,0.45);color:#FFF;" onclick="openLightbox('bogdanka', 0)">
+                🎬 Смотреть фототур залов
+              </button>
             </div>
 
-            <div class="chat-grid" style="margin-top:12px;">
-              <div>
-                <div style="font-size:11px;font-weight:700;color:var(--text-muted);">Выберите любую дату:</div>
-                <input type="date" class="input" style="margin-top:4px;padding:10px 12px;" value="${state.date}" onchange="setDate(this.value)" />
-              </div>
-              <div>
-                <div style="font-size:11px;font-weight:700;color:var(--text-muted);">Количество гостей:</div>
-                <div class="subcard" style="margin-top:4px;padding:7px 12px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;">
-                  <button type="button" class="stepper-btn" onclick="stepGuests(-2)">−</button>
-                  <strong style="color:var(--accent-2);font-size:15px;">${state.guests} чел.</strong>
-                  <button type="button" class="stepper-btn" onclick="stepGuests(2)">+</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="finder-grid">
-              ${renderFinderHallCard("bogdanka", "🟧 ЛОФТ НА БОГДАНКЕ", "var(--accent-2)")}
-              ${renderFinderHallCard("tekstil", "🟩 ЛОФТ В ТЕКСТИЛЬЩИКАХ", "var(--emerald)")}
+            <div class="glass-utp-strip">
+              <div class="glass-utp-box"><div class="utp-val">0 ₽</div><div class="utp-lbl" style="color:#D5C9BA;">Пробковый сбор (своя еда и бар)</div></div>
+              <div class="glass-utp-box"><div class="utp-val">2 × 120 м²</div><div class="utp-lbl" style="color:#D5C9BA;">Богданка, 67 и Текстиль, 8к16</div></div>
+              <div class="glass-utp-box"><div class="utp-val">Караоке + PS</div><div class="utp-lbl" style="color:#D5C9BA;">Проектор, свет и звук в цене</div></div>
+              <div class="glass-utp-box"><div class="utp-val">Шумим 24/7</div><div class="utp-lbl" style="color:#D5C9BA;">Нежилые здания без соседей</div></div>
             </div>
           </div>
         </section>
 
-        <!-- 2. БОЛЬШИЕ КАРТОЧКИ ДВУХ ПЛОЩАДОК -->
+        <!-- 2. ЭКСПРЕСС-ПОДБОР СВОБОДНОГО ЗАЛА -->
+        <section class="card reveal-card is-visible" id="finderSectionCard" style="border-color:rgba(226,165,95,0.28);">
+          <div id="finderWidgetMount">
+            ${renderFinderWidgetInner_()}
+          </div>
+        </section>
+
+        <!-- 3. БОЛЬШИЕ КАРТОЧКИ ДВУХ ПЛОЩАДОК -->
         <div class="showcase-grid">
-          <div class="showcase-card">
+          <div class="showcase-card reveal-card">
             <div class="showcase-cover cov-bog" onclick="navigatePage('bogdanka')">
               <img src="./b1.jpg" alt="SD Loft Богдана Хмельницкого 67" onerror="this.style.display='none'" />
               <div class="showcase-overlay">
@@ -2911,13 +3636,13 @@
                 <li><span style="color:var(--accent-2);">✔</span> <span>От <strong>${fmt(bRates.weekday[0])} ₽/ч</strong> (будни) • Пакет «Сутки» от <strong>${fmt(bRates.weekday[1])} ₽</strong></span></li>
               </ul>
               <div class="chat-grid" style="margin-top:4px;">
-                <button type="button" class="btn-primary" style="margin-top:0;" onclick="navigatePage('bogdanka')">7 фото и схема зала →</button>
+                <button type="button" class="btn-primary" style="margin-top:0;" onclick="navigatePage('bogdanka')">Видеотур и схема зала →</button>
                 <button type="button" class="btn-outline" style="border-color:var(--border-strong);color:var(--accent-2);" onclick="navigatePage('bogdanka','calcSection')">Свободные даты</button>
               </div>
             </div>
           </div>
 
-          <div class="showcase-card">
+          <div class="showcase-card reveal-card">
             <div class="showcase-cover cov-tek" onclick="navigatePage('tekstil')">
               <img src="./t1.jpg" alt="SD Loft Текстильщиков 8к16" onerror="this.style.display='none'" />
               <div class="showcase-overlay">
@@ -2935,15 +3660,15 @@
                 <li><span style="color:var(--emerald);">✔</span> <span>От <strong>${fmt(tRates.weekday[0])} ₽/ч</strong> (будни) • Пакет «Сутки» от <strong>${fmt(tRates.weekday[1])} ₽</strong></span></li>
               </ul>
               <div class="chat-grid" style="margin-top:4px;">
-                <button type="button" class="btn-primary" style="margin-top:0;background:linear-gradient(135deg,#3CA879,#277653);" onclick="navigatePage('tekstil')">7 фото и схема зала →</button>
+                <button type="button" class="btn-primary" style="margin-top:0;background:linear-gradient(135deg,#3CA879,#277653);" onclick="navigatePage('tekstil')">Видеотур и схема зала →</button>
                 <button type="button" class="btn-outline" style="border-color:rgba(66,179,130,0.45);color:#7CE0B3;" onclick="navigatePage('tekstil','calcSection')">Свободные даты</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 3. СРАВНИТЕЛЬНАЯ ТАБЛИЦА ДВУХ ЛОФТОВ -->
-        <section class="card">
+        <!-- 4. СРАВНИТЕЛЬНАЯ ТАБЛИЦА ДВУХ ЛОФТОВ -->
+        <section class="card reveal-card">
           <div style="font-size:11px;font-weight:800;color:var(--accent-2);text-transform:uppercase;">Наглядное сравнение</div>
           <h2 style="margin-top:4px;">Какой из двух лофтов подойдёт именно вам?</h2>
           <p class="muted" style="margin-top:4px;">Обе площадки имеют площадь 120 м², одинаковую вместимость и 0 ₽ пробковый сбор, но отличаются планировкой и фишками:</p>
@@ -2997,8 +3722,8 @@
           </div>
         </section>
 
-        <!-- 4. ВЫГОДА ПЕРЕД РЕСТОРАНОМ + БЫСТРЫЙ ПЕРЕХОД К СЦЕНАРИЯМ -->
-        <section class="card">
+        <!-- 5. ВЫГОДА ПЕРЕД РЕСТОРАНОМ -->
+        <section class="card reveal-card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
             <div>
               <div style="font-size:11px;font-weight:800;color:#7CE0B3;text-transform:uppercase;">Честная математика праздника</div>
@@ -3026,8 +3751,8 @@
           </div>
         </section>
 
-        <!-- 5. ОТЗЫВЫ ГОСТЕЙ -->
-        <section class="card">
+        <!-- 6. ОТЗЫВЫ ГОСТЕЙ -->
+        <section class="card reveal-card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--accent-2);text-transform:uppercase;">Реальные впечатления гостей</div>
@@ -3054,12 +3779,11 @@
           </div>
         </section>
 
-        <!-- Блок быстрого расчёта прямо внизу Главной -->
         ${renderCalculatorBlock("Рассчитать стоимость и забронировать онлайн")}
       `;
     }
 
-    /* --- СТРАНИЦЫ 2 И 3: ДЕТАЛЬНЫЕ СТРАНИЦЫ КАЖДОГО ЛОФТА --- */
+    /* --- СТРАНИЦЫ 2 И 3: ПЕРСОНАЛЬНЫЕ КИНО-СТРАНИЦЫ КАЖДОГО ЗАЛА --- */
     function renderLoftDetailPage(loftKey) {
       const lf = LOFTS[loftKey];
       const isBog = loftKey === "bogdanka";
@@ -3092,37 +3816,41 @@
           <span>${lf.title}</span>
         </div>
 
-        <section class="card" style="margin-top:10px;">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;">
-            <div>
-              <span class="badge" style="${!isBog?'color:#7CE0B3;border-color:rgba(66,179,130,0.4);background:rgba(66,179,130,0.12);':''}">
-                ${isBog ? '🟧 Лофт №1 • Open Space 12×10 м + Мангал 0 ₽' : '🟩 Лофт №2 • 2 смежных зала + Лаунж «Марс»'}
-              </span>
-              <h1 style="margin-top:10px;">${lf.title}</h1>
-              <p class="muted" style="max-width:740px;font-size:14px;">${lf.desc}. Вместимость от 10 до 50 гостей, 0 ₽ пробковый сбор, шумим 24/7!</p>
+        <section class="cinema-hero ${!isBog ? 'cinema-tek' : ''}" id="cinemaHeroRoot" style="margin-top:10px;">
+          ${renderCinemaMediaBackground_(loftKey)}
+          <div class="cinema-content">
+            <span class="badge" style="background:rgba(16,14,12,0.7);backdrop-filter:blur(10px);${!isBog?'color:#7CE0B3;border-color:rgba(66,179,130,0.45);':''}">
+              ${isBog ? '🟧 Лофт №1 • Open Space 12×10 м + Мангал 0 ₽' : '🟩 Лофт №2 • 2 смежных зала + Лаунж «Марс»'}
+            </span>
+            <h1 style="margin-top:10px;text-shadow:0 8px 26px rgba(0,0,0,0.68);">${lf.title}</h1>
+            <p style="max-width:720px;font-size:14.5px;color:#EAE2D7;text-shadow:0 2px 12px rgba(0,0,0,0.7);">
+              ${lf.desc}. Вместимость от 10 до 50 гостей, 0 ₽ пробковый сбор, шумим 24/7!
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+              <button type="button" class="btn-primary" style="width:auto;margin-top:0;padding:13px 20px;${!isBog?'background:linear-gradient(135deg,#3CA879,#277653);':''}" onclick="document.getElementById('calcSection').scrollIntoView({behavior:'smooth'})">
+                Проверить дату и цену ↓
+              </button>
+              <button type="button" class="btn-outline" style="background:rgba(18,15,13,0.75);backdrop-filter:blur(12px);" onclick="navigatePage('${otherKey}')">
+                Сравнить со 2-м залом →
+              </button>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button type="button" class="btn-primary" style="width:auto;margin-top:0;padding:12px 18px;" onclick="document.getElementById('calcSection').scrollIntoView({behavior:'smooth'})">Проверить дату и цену ↓</button>
-              <button type="button" class="btn-outline" onclick="navigatePage('${otherKey}')">Смотреть 2-й зал →</button>
+            <div class="glass-utp-strip">
+              <div class="glass-utp-box"><div class="utp-val">120 м²</div><div class="utp-lbl" style="color:#D5C9BA;">${isBog ? 'Единый зал 12×10 м' : '2 зала: банкет + чилл'}</div></div>
+              <div class="glass-utp-box"><div class="utp-val">${fmt(rates.weekday[0])} ₽/ч</div><div class="utp-lbl" style="color:#D5C9BA;">Почасовая в будни (от 3 ч)</div></div>
+              <div class="glass-utp-box"><div class="utp-val">от ${fmt(rates.weekday[1])} ₽</div><div class="utp-lbl" style="color:#D5C9BA;">Пакет «Сутки» 16:00–04:00</div></div>
+              <div class="glass-utp-box"><div class="utp-val">${isBog ? 'Мангал 0 ₽' : 'Лаунж «Марс»'}</div><div class="utp-lbl" style="color:#D5C9BA;">${isBog ? 'Своя зона барбекю' : 'Отдельная игровая с PS'}</div></div>
             </div>
-          </div>
-
-          <div class="utp-grid" style="margin-bottom:0;">
-            <div class="utp-item"><div class="utp-val">120 м²</div><div class="utp-lbl">${isBog ? 'Единый зал 12×10 м без перегородок' : '2 смежных зала: банкет + чилл-зона'}</div></div>
-            <div class="utp-item"><div class="utp-val">${fmt(rates.weekday[0])} ₽/ч</div><div class="utp-lbl">Почасовая в будни (от 3 ч)</div></div>
-            <div class="utp-item"><div class="utp-val">от ${fmt(rates.weekday[1])} ₽</div><div class="utp-lbl">Пакет «Сутки» 16:00–04:00</div></div>
-            <div class="utp-item"><div class="utp-val">${isBog ? 'Мангал 0 ₽' : 'Лаунж «Марс»'}</div><div class="utp-lbl">${isBog ? 'Своя зона барбекю + шампуры' : 'Отдельная игровая с PS и диваном'}</div></div>
           </div>
         </section>
 
-        <!-- ИНТЕРАКТИВНЫЙ РУМТУР + СЕТКА ВСЕХ 7 ФОТО С ПОЛНОЭКРАННЫМ ПРОСМОТРОМ -->
-        <section class="card">
+        <!-- ИНТЕРАКТИВНЫЙ РУМТУР С ПЛАВНОЙ СМЕНОЙ КАДРА -->
+        <section class="card reveal-card is-visible">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
             <div>
-              <div style="font-size:11px;font-weight:800;color:var(--accent-2);text-transform:uppercase;">Виртуальная экскурсия по пространству</div>
-              <h2 style="margin-top:3px;">7 функциональных зон и 2D-схема зала</h2>
+              <div style="font-size:11px;font-weight:800;color:var(--accent-2);text-transform:uppercase;">Интерактивный обзор зала</div>
+              <h2 style="margin-top:3px;">7 функциональных зон и 2D-планировка</h2>
             </div>
-            <button type="button" class="btn-outline" style="color:var(--accent-2);border-color:var(--border-strong);" onclick="openLightbox('${loftKey}', ${state.zoneIdx})">🔍 Открыть фото на весь экран</button>
+            <button id="zoneOpenLbBtn" type="button" class="btn-outline" style="color:var(--accent-2);border-color:var(--border-strong);" onclick="openLightbox('${loftKey}', ${state.zoneIdx})">🔍 Открыть фото на весь экран</button>
           </div>
 
           <div class="grid-2">
@@ -3136,15 +3864,15 @@
               `).join("")}
             </div>
             <div>
-              <div class="zone-preview" style="min-height:290px;cursor:pointer;" onclick="openLightbox('${loftKey}', ${state.zoneIdx})">
-                <img src="${zn.img}" alt="${zn.name}" onerror="this.style.display='none'" />
+              <div id="zonePreviewBox" class="zone-preview" style="min-height:290px;cursor:pointer;" onclick="openLightbox('${loftKey}', ${state.zoneIdx})">
+                <img id="zonePreviewImg" src="${zn.img}" alt="${escAttr(zn.name)}" onerror="this.style.display='none'" />
                 <div class="zone-caption">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <span style="font-size:10px;font-weight:800;color:var(--accent-2);">РУМТУР ${zn.t}</span>
+                    <span id="zoneCapTime" style="font-size:10px;font-weight:800;color:var(--accent-2);">РУМТУР ${zn.t}</span>
                     <span style="font-size:10px;color:var(--text-muted);">Нажмите для увеличения 🔍</span>
                   </div>
-                  <div style="font-size:15px;font-weight:900;margin-top:3px;">${zn.name}</div>
-                  <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">${zn.d}</div>
+                  <div id="zoneCapName" style="font-size:15px;font-weight:900;margin-top:3px;">${zn.name}</div>
+                  <div id="zoneCapDesc" style="font-size:12px;color:var(--text-muted);margin-top:4px;">${zn.d}</div>
                 </div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
@@ -3155,11 +3883,10 @@
             </div>
           </div>
 
-          <!-- Плитка всех 7 фото-зон для быстрого клика -->
           <div class="photo-grid-7">
             ${lf.zones.map((z, idx) => `
               <button type="button" class="photo-thumb" onclick="openLightbox('${loftKey}', ${idx})">
-                <img src="${z.img}" alt="${z.name}" loading="lazy" onerror="this.style.display='none'" />
+                <img src="${z.img}" alt="${escAttr(z.name)}" loading="lazy" onerror="this.style.display='none'" />
                 <div class="photo-thumb-cap">0${idx+1}. ${z.name.split('(')[0].trim()}</div>
               </button>
             `).join("")}
@@ -3168,8 +3895,7 @@
           ${floorplanHtml}
         </section>
 
-        <!-- ПОЛНЫЙ ЧЕК-ЛИСТ ОСНАЩЕНИЯ ЗАЛА -->
-        <section class="card">
+        <section class="card reveal-card">
           <div style="font-size:11px;font-weight:800;color:#7CE0B3;text-transform:uppercase;">Всё включено в стоимость аренды</div>
           <h2 style="margin-top:4px;">Подробная комплектация зала на ${lf.shortName}</h2>
           <div class="equip-grid">
@@ -3188,7 +3914,7 @@
       `;
     }
 
-    /* --- СТРАНИЦА 4: ФОРМАТЫ МЕРОПРИЯТИЙ (5 СЦЕНАРИЕВ) --- */
+    /* --- СТРАНИЦА 4: ФОРМАТЫ МЕРОПРИЯТИЙ --- */
     function renderFormatsPage() {
       const wkBog = CONFIG.BASE_RATES.bogdanka;
       return `
@@ -3198,7 +3924,7 @@
           <span>Форматы праздников</span>
         </div>
 
-        <section class="card" style="margin-top:10px;">
+        <section class="card reveal-card is-visible" style="margin-top:10px;">
           <span class="badge">🎉 5 готовых сценариев под ключ</span>
           <h1>Форматы мероприятий в <span style="color:var(--accent-2);">SD LOFT</span></h1>
           <p class="muted" style="max-width:780px;font-size:14px;">
@@ -3245,8 +3971,7 @@
           </div>
         </section>
 
-        <!-- Дополнительные возможности для праздника -->
-        <section class="card">
+        <section class="card reveal-card">
           <div style="font-size:11px;font-weight:800;color:var(--accent-2);text-transform:uppercase;">Полная свобода организатора</div>
           <h2 style="margin-top:4px;">Кого можно пригласить на площадку (без комиссий и наценок!)</h2>
           <div class="utp-grid" style="margin-bottom:0;">
@@ -3259,7 +3984,7 @@
       `;
     }
 
-    /* --- СТРАНИЦА 5: ЦЕНЫ, АКЦИИ И ОНЛАЙН-КАЛЬКУЛЯТОР --- */
+    /* --- СТРАНИЦА 5: ЦЕНЫ, АКЦИИ И КАЛЬКУЛЯТОР --- */
     function renderPricesPage() {
       const b = CONFIG.BASE_RATES.bogdanka;
       const t = CONFIG.BASE_RATES.tekstil;
@@ -3273,7 +3998,7 @@
           <span>Цены, акции и бронирование</span>
         </div>
 
-        <section class="card" style="margin-top:10px;">
+        <section class="card reveal-card is-visible" style="margin-top:10px;">
           <span class="badge">💰 Прямые цены от собственников без комиссий агрегаторов</span>
           <h1>Тарифы и правила расчёта <span style="color:var(--accent-2);">SD LOFT</span></h1>
           <p class="muted" style="max-width:780px;font-size:14px;">
@@ -3319,7 +4044,6 @@
             </table>
           </div>
 
-          <!-- Прозрачные условия по гостям и допам -->
           <div class="equip-grid" style="margin-top:16px;">
             <div class="equip-card">
               <div class="equip-title">👥 Вместимость и гости</div>
@@ -3348,7 +4072,6 @@
             </div>
           </div>
 
-          <!-- Промокоды и Акции -->
           <div class="grid-2" style="margin-top:16px;">
             <div class="subcard" style="border-color:rgba(226,165,95,0.48);background:linear-gradient(145deg,rgba(204,98,51,0.16),rgba(20,17,15,0.9));display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
               <div>
@@ -3376,7 +4099,7 @@
       `;
     }
 
-    /* --- СТРАНИЦА 6: ПРАВИЛА, FAQ И КОНТАКТЫ С КАРТАМИ --- */
+    /* --- СТРАНИЦА 6: ПРАВИЛА, ПЛАВНЫЙ АККОРДЕОН FAQ И КАРТЫ --- */
     function renderFaqContactsPage() {
       return `
         <div class="breadcrumb">
@@ -3385,7 +4108,7 @@
           <span>Правила, частые вопросы (FAQ) и контакты</span>
         </div>
 
-        <section class="card" style="margin-top:10px;">
+        <section class="card reveal-card is-visible" style="margin-top:10px;">
           <span class="badge">❓ Ответы на частые вопросы гостей</span>
           <h1>Правила отдыха и <span style="color:var(--accent-2);">FAQ</span></h1>
           <p class="muted" style="max-width:760px;font-size:14px;">
@@ -3399,17 +4122,20 @@
                 <div class="faq-item ${isOpen ? 'open' : ''}">
                   <button type="button" class="faq-q" onclick="toggleFaq(${i})">
                     <span>${i + 1}. ${item.q}</span>
-                    <span style="color:var(--accent-2);font-size:18px;flex-shrink:0;">${isOpen ? '−' : '+'}</span>
+                    <span class="faq-icon-plus">+</span>
                   </button>
-                  ${isOpen ? `<div class="faq-a">${item.a}</div>` : ``}
+                  <div class="faq-body-wrap">
+                    <div class="faq-body-inner">
+                      <div class="faq-a">${item.a}</div>
+                    </div>
+                  </div>
                 </div>
               `;
             }).join("")}
           </div>
         </section>
 
-        <!-- КОРОТКАЯ ПАМЯТКА БЕРЕЖНОГО ОТДЫХА -->
-        <section class="card">
+        <section class="card reveal-card">
           <div style="font-size:11px;font-weight:800;color:#7CE0B3;text-transform:uppercase;">Чтобы залог 3 000 ₽ всегда возвращался на 100%</div>
           <h2 style="margin-top:4px;">4 простых правила бережного отдыха</h2>
           <div class="equip-grid">
@@ -3432,8 +4158,7 @@
           </div>
         </section>
 
-        <!-- КОНТАКТЫ И КАРТЫ ПРОЕЗДА К ОБОИМ ЗАЛАМ -->
-        <section class="card">
+        <section class="card reveal-card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--accent-2);text-transform:uppercase;">Связь за 1 минуту и точная навигация</div>
@@ -3894,22 +4619,74 @@
     }
 
 
-    function render() {
+
+    function buildActivePageBodyHtml_() {
+      if (state.page === "bogdanka") return renderLoftDetailPage("bogdanka");
+      if (state.page === "tekstil") return renderLoftDetailPage("tekstil");
+      if (state.page === "formats") return renderFormatsPage();
+      if (state.page === "prices") return renderPricesPage();
+      if (state.page === "faq") return renderFaqContactsPage();
+      return renderHomePage();
+    }
+
+    /* Плавный переход между 6 страницами без перерисовки шапки и подвала */
+    function renderSitePageSmooth_() {
+      syncBodyTheme();
+      const mainMount = document.getElementById("pageContentMount");
+      if (!mainMount) {
+        render(true);
+        return;
+      }
+      const pills = document.querySelectorAll("#siteNavStrip .page-pill");
+      pills.forEach(function(btn) {
+        const pid = btn.getAttribute("data-page-id");
+        btn.classList.remove("active", "active-tek");
+        if (pid === state.page) {
+          btn.classList.add(pid === "tekstil" ? "active-tek" : "active");
+        }
+      });
+
+      mainMount.classList.remove("page-enter");
+      void mainMount.offsetWidth;
+      mainMount.innerHTML = buildActivePageBodyHtml_();
+      mainMount.classList.add("page-enter");
+
+      updateFloatingBarText_();
+      restartCinemaReelTimer_();
+      initScrollObservers_();
+    }
+
+    function render(forceShellRebuild) {
       syncBodyTheme();
       const root = document.getElementById("app");
 
       if (state.tab === "staff") {
+        clearInterval(window.__cinemaTimer);
         root.innerHTML = renderStaffApp();
         return;
       }
 
       if (state.tab === "mini") {
+        clearInterval(window.__cinemaTimer);
+        if (!forceShellRebuild && document.getElementById("calcSection") && !document.getElementById("pageContentMount")) {
+          refreshCalcAndFinder_();
+          return;
+        }
         root.innerHTML = `<div class="mini-container">${(!isMiniOnly && !isStaffOnly) ? `<div style="margin-bottom:8px;"><button class="btn-outline" onclick="navigatePage('home')">← На многостраничный сайт SD Loft</button></div>` : (isStaffOnly ? `<div style="margin-bottom:8px;"><button class="btn-outline" style="color:var(--accent-2);" onclick="setTab('staff')">← Вернуться в Пульт управления</button></div>` : ``)}${renderCalculatorBlock("Расчёт и свободные даты")}</div>`;
         return;
       }
 
+      if (!forceShellRebuild && document.getElementById("pageContentMount")) {
+        refreshCalcAndFinder_();
+        refreshLightboxMount_();
+        return;
+      }
+
+      const c = calc();
+      const perGuestInit = Math.max(1, Math.round(c.total / Math.max(1, state.guests)));
+
       const headerHtml = `
-        <header class="header">
+        <header class="header" id="siteHeader">
           <div class="container" style="padding-bottom:0;">
             <div class="header-inner">
               <div class="brand" style="cursor:pointer;" onclick="navigatePage('home')">
@@ -3921,7 +4698,7 @@
                   </svg>
                 </div>
                 <div>
-                  <div style="font-weight:900;letter-spacing:0.06em;font-size:17px;">SD LOFT</div>
+                  <div style="font-weight:800;letter-spacing:0.06em;font-size:17px;">SD LOFT</div>
                   <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;">Чебоксары • Два зала по 120 м²</div>
                 </div>
               </div>
@@ -3933,31 +4710,36 @@
               </div>
             </div>
 
-            <!-- Полоса из 6 разделов сайта (удобна и на ПК, и в 1 касание пальцем на смартфоне) -->
-            <nav class="site-nav-strip" aria-label="Разделы сайта">
+            <nav class="site-nav-strip" id="siteNavStrip" aria-label="Разделы сайта">
               ${SITE_PAGES.map(pg => {
                 const isAct = state.page === pg.id;
                 const actCls = isAct ? (pg.id === "tekstil" ? "active-tek" : "active") : "";
-                return `<button type="button" class="page-pill ${actCls}" onclick="navigatePage('${pg.id}')">${pg.mobLabel}</button>`;
+                return `<button type="button" data-page-id="${pg.id}" class="page-pill ${actCls}" onclick="navigatePage('${pg.id}')">${pg.mobLabel}</button>`;
               }).join("")}
             </nav>
           </div>
         </header>
       `;
 
-      let pageBodyHtml = "";
-      if (state.page === "bogdanka") pageBodyHtml = renderLoftDetailPage("bogdanka");
-      else if (state.page === "tekstil") pageBodyHtml = renderLoftDetailPage("tekstil");
-      else if (state.page === "formats") pageBodyHtml = renderFormatsPage();
-      else if (state.page === "prices") pageBodyHtml = renderPricesPage();
-      else if (state.page === "faq") pageBodyHtml = renderFaqContactsPage();
-      else pageBodyHtml = renderHomePage();
+      const floatingBarHtml = `
+        <div id="floatingBookBar" class="floating-book-bar">
+          <div style="min-width:0;">
+            <div style="font-size:10px;font-weight:800;color:var(--accent-2);text-transform:uppercase;">Живой расчёт • 0 ₽ пробковый сбор</div>
+            <div id="floatingPerGuestTxt" style="font-size:12.5px;font-weight:800;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              от ~${fmt(perGuestInit)} ₽ / чел. • ${fmtDateRu(state.date)}
+            </div>
+          </div>
+          <button type="button" class="btn-primary" style="width:auto;margin-top:0;padding:10px 16px;border-radius:999px;font-size:12.5px;flex-shrink:0;" onclick="jumpToBookingFromBar()">
+            Свободные даты →
+          </button>
+        </div>
+      `;
 
       const footerHtml = `
         <footer>
           <div class="footer-grid">
             <div>
-              <div style="font-weight:900;font-size:16px;color:var(--text-main);letter-spacing:0.05em;">SD LOFT ЧЕБОКСАРЫ</div>
+              <div style="font-weight:800;font-size:16px;color:var(--text-main);letter-spacing:0.05em;">SD LOFT ЧЕБОКСАРЫ</div>
               <p style="margin-top:6px;line-height:1.5;">
                 Сеть двух приватных пространств по 120 м² для дней рождения, корпоративов, детских праздников, девичников и вечеринок. 0 ₽ пробковый сбор • Работаем 24/7 по предварительной брони.
               </p>
@@ -3967,14 +4749,14 @@
             </div>
 
             <div>
-              <div style="font-weight:900;color:var(--text-main);text-transform:uppercase;font-size:11px;letter-spacing:0.05em;">Разделы сайта</div>
+              <div style="font-weight:800;color:var(--text-main);text-transform:uppercase;font-size:11px;letter-spacing:0.05em;">Разделы сайта</div>
               <div class="footer-links">
                 ${SITE_PAGES.map(pg => `<button type="button" onclick="navigatePage('${pg.id}')">${pg.mobLabel}</button>`).join("")}
               </div>
             </div>
 
             <div>
-              <div style="font-weight:900;color:var(--text-main);text-transform:uppercase;font-size:11px;letter-spacing:0.05em;">Связаться и построить маршрут</div>
+              <div style="font-weight:800;color:var(--text-main);text-transform:uppercase;font-size:11px;letter-spacing:0.05em;">Связаться и построить маршрут</div>
               <div class="footer-links">
                 <a href="tel:+${CONFIG.PHONE_RAW}" style="color:var(--accent-2);">${CONFIG.PHONE_READABLE}</a>
                 <a href="https://t.me/${CONFIG.TG_USERNAME}" target="_blank">Telegram: @${CONFIG.TG_USERNAME}</a>
@@ -3989,11 +4771,19 @@
         </footer>
       `;
 
-      root.innerHTML = headerHtml + `<main class="container">${pageBodyHtml}</main>` + footerHtml + renderLightboxModal();
+      root.innerHTML =
+        headerHtml +
+        `<main class="container page-enter" id="pageContentMount">${buildActivePageBodyHtml_()}</main>` +
+        floatingBarHtml +
+        footerHtml +
+        `<div id="lightboxMount">${renderLightboxModal()}</div>`;
+
+      restartCinemaReelTimer_();
+      initScrollObservers_();
     }
 
     recalcStaffRent();
-    render();
+    render(true);
     loadLiveBlocked();
   </script>
 </body>
