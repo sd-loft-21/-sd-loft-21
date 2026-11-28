@@ -13,6 +13,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <title>SD Loft Чебоксары — Сеть двух стильных лофтов по 120 м²</title>
   <meta name="description" content="Аренда стильных лофтов SD Loft в Чебоксарах по 120 м² (ул. Богдана Хмельницкого, 67 и ул. Текстильщиков, 8к16). Караоке, PlayStation, клубный свет, 0 ₽ пробковый сбор, шумим 24/7!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="SD Loft Чебоксары" />
+  <meta property="og:title" content="SD Loft Чебоксары — Два стильных лофта по 120 м² | Караоке, PS, Мангал 0 ₽" />
+  <meta property="og:description" content="Приватные залы по 120 м² для ДР, корпоративов, девичников и вечеринок. 0 ₽ пробковый сбор, шумим 24/7! Проверьте свободные даты и рассчитайте цену за 10 секунд." />
+  <meta property="og:url" content="https://sd-loft-21.github.io/-sd-loft-21/" />
+  <meta property="og:image" content="https://sd-loft-21.github.io/-sd-loft-21/b1.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sd-loft-21.github.io/-sd-loft-21/b1.jpg" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -1583,6 +1592,427 @@
         animation-duration: 0.01ms !important;
       }
     }
+
+    /* === v11 STORIES, HOT WINDOWS, DAY/NIGHT SLIDER, 2D PINS, INVITE STUDIO & CHESSBOARD === */
+    .stories-strip {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 14px 4px 4px;
+      margin-top: 6px;
+    }
+    .stories-strip::-webkit-scrollbar { display: none; }
+    .story-bubble {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      width: 82px;
+      transition: transform 0.18s ease;
+    }
+    .story-bubble:active { transform: scale(0.94); }
+    .story-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #FF7A45, #E2A55F 52%, #42B382);
+      box-shadow: 0 8px 22px rgba(204, 98, 51, 0.32);
+      position: relative;
+    }
+    .story-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2.5px solid #120F0D;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, rgba(226,165,95,0.32), #1A1512);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .story-ring-inner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .story-play-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #CC6233;
+      border: 2px solid #120F0D;
+      color: #FFF;
+      font-size: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .story-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.2;
+      color: #EAE2D7;
+    }
+
+    /* Полноэкранный вертикальный 9:16 плеер Сторис */
+    .story-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 98;
+      background: rgba(8, 7, 6, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      animation: lbFadeIn 0.2s ease both;
+    }
+    .story-player-box {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: min(86vh, 710px);
+      border-radius: 28px;
+      overflow: hidden;
+      background: #14110F;
+      border: 1px solid rgba(226, 165, 95, 0.42);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: lbZoomIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .story-player-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 65% 25%, rgba(226,165,95,0.28), #100D0B 85%);
+    }
+    .story-player-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: kenBurnsStory 7s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurnsStory {
+      from { transform: scale(1.01); }
+      to { transform: scale(1.10) translate3d(-1.2%, -1%, 0); }
+    }
+    .story-player-media video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .story-player-media video.ready { opacity: 1; }
+    .story-player-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(180deg, rgba(10,8,7,0.68) 0%, rgba(10,8,7,0.12) 35%, rgba(10,8,7,0.88) 78%, rgba(10,8,7,0.97) 100%);
+      pointer-events: none;
+    }
+
+    /* Автовитрина Горящих окон −15% */
+    .hot-windows-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 11px;
+      margin-top: 14px;
+    }
+    .hot-win-card {
+      background: linear-gradient(155deg, rgba(204, 98, 51, 0.16), rgba(22, 18, 15, 0.94));
+      border: 1px solid rgba(226, 165, 95, 0.42);
+      border-radius: 20px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .hot-win-card.tek {
+      background: linear-gradient(155deg, rgba(66, 179, 130, 0.15), rgba(18, 23, 20, 0.94));
+      border-color: rgba(66, 179, 130, 0.42);
+    }
+    @media (hover: hover) {
+      .hot-win-card:hover { transform: translateY(-3px); }
+    }
+
+    /* Шторка День / Ночь (Before / After Slider) */
+    .ba-slider-box {
+      position: relative;
+      height: 290px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: #14110F;
+      user-select: none;
+      margin-top: 12px;
+    }
+    @media (max-width: 640px) {
+      .ba-slider-box { height: 235px; }
+    }
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .ba-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ba-night img {
+      filter: brightness(0.76) contrast(1.22) saturate(1.38) hue-rotate(-6deg);
+    }
+    .ba-night::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 30%, rgba(204, 98, 51, 0.34), rgba(66, 179, 130, 0.20) 55%, rgba(12, 8, 18, 0.48));
+      pointer-events: none;
+    }
+    .ba-day {
+      clip-path: inset(0 48% 0 0);
+      z-index: 2;
+    }
+    .ba-day img {
+      filter: brightness(1.14) contrast(0.98) saturate(1.04);
+    }
+    .ba-day::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 244, 224, 0.18), transparent 65%);
+      pointer-events: none;
+    }
+    .ba-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 52%;
+      width: 2.5px;
+      background: #FFF3E0;
+      box-shadow: 0 0 14px rgba(0, 0, 0, 0.8);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 52%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(20, 17, 15, 0.92);
+      border: 2px solid #E2A55F;
+      color: #FFF;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      pointer-events: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    }
+    .ba-range-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 6;
+      margin: 0;
+    }
+    .ba-tag-left, .ba-tag-right {
+      position: absolute;
+      top: 12px;
+      z-index: 5;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: none;
+    }
+    .ba-tag-left {
+      left: 12px;
+      background: rgba(255, 248, 235, 0.88);
+      color: #1C1612;
+    }
+    .ba-tag-right {
+      right: 12px;
+      background: rgba(18, 14, 22, 0.84);
+      border: 1px solid rgba(226, 165, 95, 0.45);
+      color: #F7E8D0;
+    }
+
+    /* Интерактивные пины камер на 2D-схеме */
+    .fp-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 5px auto 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(226, 165, 95, 0.55);
+      background: rgba(20, 17, 15, 0.9);
+      color: var(--accent-2);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .fp-pin:hover, .fp-pin.active {
+      background: linear-gradient(135deg, #DF703B, #B44D20);
+      color: #FFF;
+      border-color: #FFE4C4;
+      transform: scale(1.05);
+    }
+
+    /* Чипсы допов «Праздник под ключ» и умные соседние даты */
+    .upsell-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .upsell-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: rgba(18, 15, 13, 0.78);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .upsell-item.active {
+      background: rgba(66, 179, 130, 0.16);
+      border-color: rgba(66, 179, 130, 0.55);
+      color: #FFF;
+    }
+    .alt-date-chip {
+      border: 1px solid rgba(66, 179, 130, 0.45);
+      background: rgba(66, 179, 130, 0.12);
+      color: #98ECC4;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .alt-date-chip:active { transform: scale(0.96); }
+
+    /* Студия стильного пригласительного гостям */
+    .invite-preview-card {
+      background: radial-gradient(circle at 80% 15%, rgba(226, 165, 95, 0.26), rgba(204, 98, 51, 0.14) 45%, #120F0D 90%);
+      border: 1.5px solid rgba(226, 165, 95, 0.5);
+      border-radius: 24px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 310px;
+    }
+    .invite-preview-card.tek {
+      background: radial-gradient(circle at 80% 15%, rgba(66, 179, 130, 0.26), rgba(32, 85, 64, 0.16) 45%, #101412 90%);
+      border-color: rgba(66, 179, 130, 0.5);
+    }
+
+    /* Модальное окно записи на 15-минутный показ зала */
+    .viewing-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 97;
+      background: rgba(10, 8, 7, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      animation: lbFadeIn 0.2s ease both;
+    }
+    .viewing-modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(165deg, rgba(36, 31, 27, 0.98), rgba(19, 16, 14, 0.99));
+      border: 1px solid rgba(226, 165, 95, 0.48);
+      border-radius: 26px;
+      padding: 22px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      animation: lbZoomIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Шахматка в закрытом Пульте команды (?mode=staff) */
+    .chess-cell {
+      border: 1px solid rgba(255, 238, 218, 0.08);
+      background: rgba(30, 26, 22, 0.85);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 6px 2px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .chess-cell.sel {
+      border-color: #FFE0B8;
+      box-shadow: 0 0 0 2px rgba(226, 165, 95, 0.55);
+    }
+    .chess-cell.has-paid { background: rgba(66, 179, 130, 0.22); border-color: rgba(66, 179, 130, 0.5); }
+    .chess-cell.has-due { background: rgba(204, 98, 51, 0.24); border-color: rgba(226, 165, 95, 0.55); }
+    .chess-cell.has-wait { background: rgba(230, 184, 58, 0.20); border-color: rgba(230, 184, 58, 0.55); }
+    .chess-dots { display: flex; gap: 3px; justify-content: center; }
+    .chess-dot { width: 6px; height: 6px; border-radius: 50%; }
   </style>
 </head>
 <body class="theme-bogdanka">
@@ -1594,6 +2024,7 @@
       GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzcjj6n8GQu1A-wesgBQo8sun9awCExKdY8upWxDjhCUr0NkNGVpU1Wpv67rUC0mNiu/exec",
 
       ADMIN_PIN: "2121",
+      YANDEX_METRIKA_ID: "",
       PREPAYMENT_RUB: 3000,
       DEPOSIT_RUB: 3000,
       HOOKAH_RUB: 1000,
@@ -1832,7 +2263,7 @@
     const isStaffOnly = window.location.search.indexOf("mode=staff") !== -1;
     const initSafeDate = defaultISO < "2026-12-01" ? "2026-12-06" : defaultISO;
 
-    const urlSubTabMatch = window.location.search.match(/[?&]tab=(booking|expense|tariff|quick)/);
+    const urlSubTabMatch = window.location.search.match(/[?&]tab=(booking|chess|expense|tariff|quick)/);
     function parseInitialRoute() {
       const h = String(window.location.hash || "").replace(/^#\/?/, "").split("?")[0].trim().toLowerCase();
       if (isStaffOnly || h === "staff") return { tab: "staff", page: "home" };
@@ -1841,6 +2272,113 @@
       if (validPages.indexOf(h) !== -1) return { tab: "site", page: h };
       return { tab: "site", page: "home" };
     }
+    const PARTNER_UPSELLS = [
+      { id: "balloons",  icon: "🎈", name: "Фотозона из шаров",         price: 3500 },
+      { id: "catering",  icon: "🍕", name: "Фуршетный сет (15–20 чел.)", price: 6500 },
+      { id: "photo",     icon: "📸", name: "Фотограф / Рилсмейкер 2ч",  price: 5000 },
+      { id: "host_dj",   icon: "🎙", name: "Ведущий + DJ программа 3ч", price: 12000 },
+      { id: "papershow", icon: "🎉", name: "Бумажное серебряное шоу",   price: 4500 }
+    ];
+
+    const STORIES_DATA = [
+      {
+        id: "karaoke",
+        ringTitle: "🎤 Караоке",
+        badge: "🔊 Звук + Проектор 0 ₽",
+        title: "Караоке на огромном экране без ограничений",
+        desc: "2 беспроводных микрофона, клубная акустика с Bluetooth и тысячи хитов без очередей и доплат за песни.",
+        mp4: "./story_karaoke.mp4",
+        img: "./b6.jpg",
+        loftTarget: "bogdanka"
+      },
+      {
+        id: "party",
+        ringTitle: "🪩 Диско-свет",
+        badge: "🌙 Шумим 24/7 до утра",
+        title: "Клубный свет, неон и танцпол только для своих",
+        desc: "Нежилые здания без соседей: включайте любимый плейлист на полную громкость хоть в 3 часа ночи!",
+        mp4: "./story_party.mp4",
+        img: "./t2.jpg",
+        loftTarget: "tekstil"
+      },
+      {
+        id: "mangal",
+        ringTitle: "🔥 Мангал 0 ₽",
+        badge: "🍖 Богдана Хмельницкого, 67",
+        title: "Своя мангальная зона прямо у входа в лофт",
+        desc: "Мангал и шампуры предоставляются бесплатно — жарьте горячий шашлык и подавайте сразу на банкетный стол!",
+        mp4: "./story_mangal.mp4",
+        img: "./b3.jpg",
+        loftTarget: "bogdanka"
+      },
+      {
+        id: "mars",
+        ringTitle: "🪐 Лаунж Марс",
+        badge: "🎮 Текстильщиков, 8к16",
+        title: "Второй смежный зал с планетой Марс и PlayStation",
+        desc: "Пока в основном зале идут танцы и караоке, здесь комфортно общаться на диване или играть в FIFA, MK и GTA V.",
+        mp4: "./story_mars.mp4",
+        img: "./t4.jpg",
+        loftTarget: "tekstil"
+      },
+      {
+        id: "corkage",
+        ringTitle: "🍽 Своя еда",
+        badge: "💎 Экономия от 35 000 ₽",
+        title: "0 ₽ пробковый сбор на всю еду, торт и напитки",
+        desc: "Холодильник, СВЧ, чайник и сервировочная посуда уже готовы — приносите своё или заказывайте любую доставку!",
+        mp4: "./story_food.mp4",
+        img: "./t6.jpg",
+        loftTarget: "bogdanka"
+      }
+    ];
+
+    function detectTrafficSourceLabel_() {
+      try {
+        const q = new URLSearchParams(window.location.search || "");
+        const src = (q.get("utm_source") || q.get("from") || q.get("source") || "").trim();
+        const med = (q.get("utm_medium") || "").trim();
+        const cmp = (q.get("utm_campaign") || "").trim();
+        if (src) {
+          const map = {
+            avito: "Авито",
+            "2gis": "2ГИС",
+            dgis: "2ГИС",
+            vk: "ВКонтакте",
+            yandex: "Яндекс Карты",
+            yandex_maps: "Яндекс Карты",
+            guest_invite: "По пригласительному гостя",
+            friends_split: "Из чата друзей (скинуться)"
+          };
+          const human = map[src.toLowerCase()] || src;
+          const full = human + (med ? " / " + med : "") + (cmp ? " (" + cmp + ")" : "");
+          sessionStorage.setItem("sd_utm_label", full);
+          return full;
+        }
+        if (q.get("yclid")) {
+          sessionStorage.setItem("sd_utm_label", "Яндекс Директ");
+          return "Яндекс Директ";
+        }
+        const saved = sessionStorage.getItem("sd_utm_label");
+        if (saved) return saved;
+        const ref = String(document.referrer || "").toLowerCase();
+        if (ref.indexOf("vk.com") !== -1 || ref.indexOf("vk.ru") !== -1) return "Переход из ВК";
+        if (ref.indexOf("yandex.") !== -1) return "Переход из Яндекса";
+        if (ref.indexOf("2gis.") !== -1) return "Переход из 2ГИС";
+        if (ref.indexOf("avito.ru") !== -1) return "Переход с Авито";
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) return "Telegram Mini App";
+      } catch (_) {}
+      return "Прямой заход на сайт";
+    }
+
+    function trackGoal_(goalName) {
+      try {
+        if (CONFIG.YANDEX_METRIKA_ID && window.ym) {
+          window.ym(Number(CONFIG.YANDEX_METRIKA_ID), "reachGoal", goalName);
+        }
+      } catch (_) {}
+    }
+
     const initRoute = parseInitialRoute();
 
     const state = {
@@ -1852,6 +2390,31 @@
       heroSlideIdx: 0,
       calcInView: false,
       scrolledDown: false,
+      utmLabel: detectTrafficSourceLabel_(),
+      hotFilterLoft: "all",
+      hotShowAll: false,
+      upsells: [],
+      upsellOpen: false,
+      storyModal: null,
+      viewingModalOpen: false,
+      vwLoft: "bogdanka",
+      vwWhen: "Завтра вечером (18:00–20:00)",
+      vwName: "",
+      vwPhone: "",
+      vwComment: "",
+      dayNightPct: 52,
+      fpLayout: "banquet",
+      invTitle: "День рождения",
+      invLoft: "bogdanka",
+      invTime: "16:30",
+      invNote: "С собой отличное настроение и любимые напитки!",
+      chessLoft: "all",
+      chessYear: Number(initSafeDate.slice(0, 4)),
+      chessMonth: Number(initSafeDate.slice(5, 7)) - 1,
+      chessSelDate: initSafeDate,
+      staffBookings: [],
+      chessLoading: false,
+      chessLoadedOnce: false,
       mapTab: "both",
       staffSubTab: urlSubTabMatch ? urlSubTabMatch[1] : "booking",
       staffPinOk: localStorage.getItem("sd_staff_pin_ok") === "1",
@@ -2038,10 +2601,13 @@
       else if (state.guests > lim + 10) gExtra = CONFIG.GUESTS_26_30_RUB + (state.guests - (lim + 10)) * CONFIG.GUESTS_31_PLUS_RUB;
       const hookahRub = state.hookah ? CONFIG.HOOKAH_RUB : 0;
       const techRub = state.techHour ? Math.round(r.hour * 0.5) : 0;
-      const extras = hookahRub + techRub;
+      const selectedUpsells = PARTNER_UPSELLS.filter(u => state.upsells.indexOf(u.id) !== -1);
+      const upsellRub = selectedUpsells.reduce((acc, u) => acc + u.price, 0);
+      const upsellLabel = selectedUpsells.map(u => u.name).join(", ");
+      const extras = hookahRub + techRub + upsellRub;
       const disc = state.promoPct > 0 ? Math.round(base * (state.promoPct / 100)) : 0;
       const total = base + gExtra + extras - disc;
-      return { r, hrs, base, suggestDaily, gExtra, hookahRub, techRub, extras, disc, total, rest: Math.max(0, total - CONFIG.PREPAYMENT_RUB) };
+      return { r, hrs, base, suggestDaily, gExtra, hookahRub, techRub, upsellRub, upsellLabel, selectedUpsells, extras, disc, total, rest: Math.max(0, total - CONFIG.PREPAYMENT_RUB) };
     }
 
     function fmt(n) { return Number(n).toLocaleString("ru-RU"); }
@@ -2068,8 +2634,9 @@
         "Гостей: " + state.guests + " чел.\n" +
         (state.hookah ? "Кальян: +" + fmt(CONFIG.HOOKAH_RUB) + " ₽\n" : "") +
         (state.techHour ? "Тех. час: включён\n" : "") +
+        (c.upsellRub > 0 ? "Доп. услуги (" + c.upsellLabel + "): +" + fmt(c.upsellRub) + " ₽\n" : "") +
         (state.promoPct > 0 ? "Промокод " + state.promoCode + " (−" + state.promoPct + "%): −" + fmt(c.disc) + " ₽\n" : "") +
-        "Итого аренда: " + fmt(c.total) + " ₽\n" +
+        "Итого расчёт: " + fmt(c.total) + " ₽ (~" + fmt(Math.round(c.total / Math.max(1, state.guests))) + " ₽/чел.)\n" +
         "Предоплата после подтверждения: " + fmt(CONFIG.PREPAYMENT_RUB) + " ₽ (возвратный залог при заезде: " + fmt(CONFIG.DEPOSIT_RUB) + " ₽)\n" +
         (state.name ? "Имя: " + state.name + "\n" : "") +
         (state.phone ? "Телефон: " + state.phone : "")
@@ -2120,12 +2687,15 @@
             timeLabel: timeLabel, hoursCount: c.hrs, guests: state.guests,
             baseRub: c.base, guestSurchargeRub: c.gExtra,
             hookahRub: c.hookahRub, extrasRub: c.extras,
+            upsellRub: c.upsellRub, upsellLabel: c.upsellLabel,
             promoCode: state.promoCode, discountRub: c.disc, totalRub: c.total,
             prepaymentRub: CONFIG.PREPAYMENT_RUB, depositRub: CONFIG.DEPOSIT_RUB,
+            utmLabel: state.utmLabel,
             clientName: state.name, clientPhone: state.phone, contactChannel: state.channel, comment: state.comment
           })
         }).catch(() => {});
       }
+      trackGoal_("BookingSubmit");
       showToast("Заявка " + id + " сформирована! Переходим в " + state.channel + "...");
       window.sendToChat(state.channel, id);
     };
@@ -2228,6 +2798,25 @@
       if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
       else render();
     };
+    function isHotPromoWord_(codeStr) {
+      const v = String(codeStr || "").trim().toUpperCase();
+      if (!v) return false;
+      const hotC = (CONFIG.PROMO_HOT_CODE || "ГОРИТ15").toUpperCase();
+      return v === hotC || v === "ГОРИТ15" || v === "СВОИ15" || v === "HOT15";
+    }
+
+    function isDateWithinHot7Days_(isoStr) {
+      if (!isoStr || isoStr.length < 10) return false;
+      const p = isoStr.split("-").map(Number);
+      if (p.length !== 3) return false;
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const targetMid = new Date(p[0], p[1] - 1, p[2]).getTime();
+      const diffDays = Math.round((targetMid - todayMid) / 86400000);
+      const minOffset = now.getHours() < 17 ? 0 : 1;
+      return diffDays >= minOffset && diffDays <= 7;
+    }
+
     window.setDate = function(d) {
       if (!d) return;
       haptic("light");
@@ -2236,6 +2825,12 @@
       if (p.length === 3) {
         state.calYear = p[0];
         state.calMonth = p[1] - 1;
+      }
+      // Защита тарифа: горящий промокод ГОРИТ15 (−15%) действует строго на ближайшие 7 дней!
+      if (state.promoPct > 0 && isHotPromoWord_(state.promoCode) && !isDateWithinHot7Days_(d)) {
+        state.promoCode = "";
+        state.promoPct = 0;
+        showToast("ℹ️ Горящая скидка −" + (CONFIG.PROMO_HOT_PCT || 15) + "% действует только на ближайшие 7 дней (на дальние даты доступен код " + (CONFIG.PROMO_MAIN_CODE || "ЁЛКА") + ")");
       }
       ensureValidModeAndHours();
       if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
@@ -2512,15 +3107,20 @@
       const v = (document.getElementById("promoInp").value || "").trim().toUpperCase();
       state.promoCode = v;
       const mainC = (CONFIG.PROMO_MAIN_CODE || "ЁЛКА").toUpperCase();
-      const hotC = (CONFIG.PROMO_HOT_CODE || "ГОРИТ15").toUpperCase();
       if (v === mainC || v === mainC.replace(/Ё/g, "Е") || v === "ЁЛКА" || v === "ЕЛКА" || v === "ELKA") {
         state.promoPct = CONFIG.PROMO_MAIN_PCT || 10;
         haptic("success");
         showToast("Промокод " + v + " (−" + state.promoPct + "%) применён!");
-      } else if (v === hotC || v === "ГОРИТ15" || v === "СВОИ15" || v === "HOT15") {
-        state.promoPct = CONFIG.PROMO_HOT_PCT || 15;
-        haptic("success");
-        showToast("Горящий промокод (−" + state.promoPct + "%) применён!");
+      } else if (isHotPromoWord_(v)) {
+        if (!isDateWithinHot7Days_(state.date)) {
+          state.promoPct = 0;
+          haptic("error");
+          showToast("🔥 Промокод " + v + " действует только на ближайшие 7 дней! На вашу дату используйте " + mainC + " (−" + (CONFIG.PROMO_MAIN_PCT || 10) + "%)");
+        } else {
+          state.promoPct = CONFIG.PROMO_HOT_PCT || 15;
+          haptic("success");
+          showToast("🔥 Горящий промокод (−" + state.promoPct + "% на ближайшие 7 дней) применён!");
+        }
       } else {
         state.promoPct = 0;
         haptic("error");
@@ -2549,6 +3149,7 @@
             state.pinBuf = "";
             localStorage.setItem("sd_staff_pin_ok", "1");
             render();
+            window.loadStaffChessBookings(false);
           } else {
             haptic("error");
             state.pinBuf = "";
@@ -3213,6 +3814,1017 @@
       `;
     }
 
+    /* === v11 ПАКЕТЫ 1+2+3: СТОРИС, ГОРЯЩИЕ ОКНА, ШТОРКА ДЕНЬ/НОЧЬ, 2D-ПИНЫ, ПРИГЛАШЕНИЯ, ПОКАЗ И ШАХМАТКА === */
+
+    function refreshModalsMount_() {
+      const sm = document.getElementById("storyModalMount");
+      if (sm) sm.innerHTML = renderStoryModal_();
+      const vm = document.getElementById("viewingModalMount");
+      if (vm) vm.innerHTML = renderViewingModal_();
+    }
+
+    /* --- 1. КРУЖОЧКИ-СТОРИС СО ЗВУКОМ (9:16 ПЛЕЕР) --- */
+    window.openStoryModal = function(idx) {
+      haptic("light");
+      state.storyModal = { idx: idx || 0, muted: false };
+      refreshModalsMount_();
+      restartStoryTimer_();
+    };
+    window.closeStoryModal = function() {
+      haptic("light");
+      clearInterval(window.__storyTimer);
+      state.storyModal = null;
+      refreshModalsMount_();
+    };
+    window.stepStoryModal = function(delta, ev) {
+      if (ev) ev.stopPropagation();
+      if (!state.storyModal) return;
+      haptic("light");
+      state.storyModal.idx = (state.storyModal.idx + delta + STORIES_DATA.length) % STORIES_DATA.length;
+      refreshModalsMount_();
+      restartStoryTimer_();
+    };
+    window.toggleStoryMute = function(ev) {
+      if (ev) ev.stopPropagation();
+      if (!state.storyModal) return;
+      haptic("light");
+      state.storyModal.muted = !state.storyModal.muted;
+      const vid = document.getElementById("storyPlayerVid");
+      if (vid) vid.muted = state.storyModal.muted;
+      const btn = document.getElementById("storyMuteBtn");
+      if (btn) btn.textContent = state.storyModal.muted ? "🔇 Без звука" : "🔊 Со звуком";
+    };
+    window.onStoryVidLoaded = function(vidEl) {
+      if (!vidEl) return;
+      vidEl.muted = Boolean(state.storyModal && state.storyModal.muted);
+      const pr = vidEl.play && vidEl.play();
+      if (pr && pr.catch) {
+        pr.catch(function() {
+          vidEl.muted = true;
+          if (state.storyModal) state.storyModal.muted = true;
+          const btn = document.getElementById("storyMuteBtn");
+          if (btn) btn.textContent = "🔇 Вкл. звук";
+          try { vidEl.play(); } catch (_) {}
+        });
+      }
+      vidEl.classList.add("ready");
+    };
+    window.bookFromStory = function(loftKey) {
+      clearInterval(window.__storyTimer);
+      state.storyModal = null;
+      refreshModalsMount_();
+      state.loft = loftKey || "bogdanka";
+      ensureValidModeAndHours();
+      navigatePage("prices", "calcSection");
+    };
+    function restartStoryTimer_() {
+      clearInterval(window.__storyTimer);
+      window.__storyTimer = setInterval(function() {
+        if (!state.storyModal) {
+          clearInterval(window.__storyTimer);
+          return;
+        }
+        state.storyModal.idx = (state.storyModal.idx + 1) % STORIES_DATA.length;
+        refreshModalsMount_();
+      }, 6500);
+    }
+
+    function renderStoriesStrip_() {
+      return `
+        <div class="stories-strip" aria-label="Видео-кружочки залов">
+          ${STORIES_DATA.map((st, idx) => `
+            <button type="button" class="story-bubble" onclick="openStoryModal(${idx})">
+              <div class="story-ring">
+                <div class="story-ring-inner">
+                  <img src="${st.img}" alt="${escAttr(st.ringTitle)}" loading="lazy" onerror="this.style.display='none'" />
+                  <span>▶</span>
+                </div>
+                <span class="story-play-badge">▶</span>
+              </div>
+              <span class="story-lbl">${st.ringTitle}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderStoryModal_() {
+      if (!state.storyModal) return "";
+      const idx = state.storyModal.idx;
+      const st = STORIES_DATA[idx] || STORIES_DATA[0];
+      return `
+        <div class="story-modal-backdrop" onclick="closeStoryModal()">
+          <div class="story-player-box" onclick="event.stopPropagation()">
+            <div class="story-player-media">
+              <img src="${st.img}" alt="${escAttr(st.title)}" onerror="this.style.display='none'" />
+              <video
+                id="storyPlayerVid"
+                src="${st.mp4}"
+                autoplay
+                playsinline
+                webkit-playsinline
+                loop
+                preload="metadata"
+                onloadeddata="onStoryVidLoaded(this)"
+                onerror="this.style.display='none'"
+              ></video>
+              <div class="story-player-shade"></div>
+            </div>
+
+            <!-- Верхняя панель Сторис -->
+            <div style="position:relative;z-index:6;padding:14px 14px 0;">
+              <div class="story-bars">
+                ${STORIES_DATA.map((_, i) => `
+                  <button type="button" class="story-bar ${i < idx ? 'passed' : (i === idx ? 'current' : '')}" onclick="state.storyModal.idx=${i};refreshModalsMount_();restartStoryTimer_();">
+                    <span class="story-bar-fill"></span>
+                  </button>
+                `).join("")}
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;">
+                <span class="badge" style="background:rgba(16,14,12,0.72);font-size:10.5px;">${st.badge}</span>
+                <div style="display:flex;gap:6px;">
+                  <button id="storyMuteBtn" type="button" class="btn-outline" style="padding:5px 10px;border-radius:999px;font-size:11px;background:rgba(16,14,12,0.78);" onclick="toggleStoryMute(event)">
+                    ${state.storyModal.muted ? '🔇 Без звука' : '🔊 Со звуком'}
+                  </button>
+                  <button type="button" class="btn-outline" style="padding:5px 10px;border-radius:999px;font-size:11px;background:rgba(16,14,12,0.78);" onclick="closeStoryModal()">✕</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Невидимые зоны тапа влево/вправо как в Instagram/TG -->
+            <div style="position:relative;z-index:5;flex:1;display:grid;grid-template-columns:1fr 1fr;">
+              <div onclick="stepStoryModal(-1, event)" style="cursor:pointer;"></div>
+              <div onclick="stepStoryModal(1, event)" style="cursor:pointer;"></div>
+            </div>
+
+            <!-- Нижний контент Сторис -->
+            <div style="position:relative;z-index:6;padding:16px 18px 20px;">
+              <div style="font-size:19px;font-weight:900;line-height:1.2;">${st.title}</div>
+              <p style="font-size:12.5px;color:#DDD4C8;margin-top:6px;line-height:1.45;">${st.desc}</p>
+              <div class="chat-grid" style="margin-top:14px;">
+                <button type="button" class="btn-primary" style="margin-top:0;padding:12px;" onclick="bookFromStory('${st.loftTarget}')">Проверить дату →</button>
+                <button type="button" class="btn-outline" style="background:rgba(18,15,13,0.82);border-color:rgba(226,165,95,0.45);color:var(--accent-2);" onclick="closeStoryModal();openViewingModal('${st.loftTarget}');">👀 Живой показ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- 2. АВТОВИТРИНА «🔥 ГОРЯЩИЕ ОКНА −15%» СТРОГО НА БЛИЖАЙШИЕ 7 ДНЕЙ (ЛЮБОЙ ДЕНЬ НЕДЕЛИ ПН–ВС) --- */
+    function getHotWindowOffers_() {
+      const offers = [];
+      const wRu = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
+      const wShort = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+      const hotPct = CONFIG.PROMO_HOT_PCT || 15;
+      const now = new Date();
+      const baseMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const startD = now.getHours() < 17 ? 0 : 1;
+
+      for (let d = startD; d <= 7; d++) {
+        const dt = new Date(baseMid.getTime() + d * 86400000);
+        const iso = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+        const dow = dt.getDay();
+        const isWeekend = (dow === 5 || dow === 6 || dow === 0);
+
+        ["bogdanka", "tekstil"].forEach(function(lk) {
+          const fullBusy = isFullDayBusy(iso, lk);
+          const busyHrs = getBusyHoursForDate(iso, lk);
+          if (!fullBusy && busyHrs.length === 0) {
+            const rt = getRate(iso, lk);
+            const discRub = Math.round(rt.daily * (hotPct / 100));
+            offers.push({
+              loftKey: lk,
+              loftName: LOFTS[lk].shortName,
+              dateISO: iso,
+              dateHuman: String(dt.getDate()).padStart(2, "0") + "." + String(dt.getMonth() + 1).padStart(2, "0") + " • " + wRu[dow],
+              shortLbl: String(dt.getDate()).padStart(2, "0") + "." + String(dt.getMonth() + 1).padStart(2, "0") + " (" + wShort[dow] + ")",
+              daysLeft: d,
+              isWeekend: isWeekend,
+              oldDaily: rt.daily,
+              newDaily: rt.daily - discRub,
+              oldHour: rt.hour,
+              newHour: Math.round(rt.hour * (1 - hotPct / 100))
+            });
+          }
+        });
+      }
+      return offers;
+    }
+
+    window.setHotLoftFilter = function(flt) {
+      haptic("light");
+      state.hotFilterLoft = flt;
+      const hotMount = document.getElementById("hotWindowsMount");
+      if (hotMount) hotMount.innerHTML = renderHotWindowsInner_();
+      else render();
+    };
+
+    window.toggleHotShowAll = function() {
+      haptic("light");
+      state.hotShowAll = !state.hotShowAll;
+      const hotMount = document.getElementById("hotWindowsMount");
+      if (hotMount) hotMount.innerHTML = renderHotWindowsInner_();
+      else render();
+    };
+
+    window.claimHotWindow = function(loftKey, dateIso) {
+      haptic("success");
+      const hotCode = CONFIG.PROMO_HOT_CODE || "ГОРИТ15";
+      const hotPct = CONFIG.PROMO_HOT_PCT || 15;
+      state.loft = loftKey;
+      state.date = dateIso;
+      const p = dateIso.split("-").map(Number);
+      if (p.length === 3) {
+        state.calYear = p[0];
+        state.calMonth = p[1] - 1;
+      }
+      state.mode = "daily";
+      state.promoCode = hotCode;
+      state.promoPct = hotPct;
+      ensureValidModeAndHours();
+      syncBodyTheme();
+      trackGoal_("ClaimHotWindow");
+      showToast("🔥 Горящее окно выбрано! Скидка −" + hotPct + "% (" + hotCode + ") применена!");
+      if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
+      else render();
+      const el = document.getElementById("calcSection");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    function renderHotWindowsInner_() {
+      const allOffers = getHotWindowOffers_();
+      const hotCode = CONFIG.PROMO_HOT_CODE || "ГОРИТ15";
+      const hotPct = CONFIG.PROMO_HOT_PCT || 15;
+
+      if (!allOffers.length) {
+        return `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <div style="font-size:11px;font-weight:900;color:#7CE0B3;text-transform:uppercase;">🔥 Высокий спрос</div>
+              <div style="font-size:16px;font-weight:900;margin-top:2px;">На ближайшие 7 дней все свободные окна в обоих лофтах уже разобрали!</div>
+              <div class="muted" style="margin-top:3px;">Выберите любую дату дальше по календарю со скидкой −${CONFIG.PROMO_MAIN_PCT || 10}% по промокоду <strong>${CONFIG.PROMO_MAIN_CODE || 'ЁЛКА'}</strong>.</div>
+            </div>
+            <button type="button" class="btn-outline" style="color:var(--accent-2);border-color:var(--border-strong);" onclick="applyQuickPromoCode('${CONFIG.PROMO_MAIN_CODE || 'ЁЛКА'}', ${CONFIG.PROMO_MAIN_PCT || 10})">Активировать −${CONFIG.PROMO_MAIN_PCT || 10}% ↓</button>
+          </div>
+        `;
+      }
+
+      const bogCnt = allOffers.filter(x => x.loftKey === "bogdanka").length;
+      const tekCnt = allOffers.filter(x => x.loftKey === "tekstil").length;
+      const filtered = allOffers.filter(x => state.hotFilterLoft === "all" || x.loftKey === state.hotFilterLoft);
+      const visibleList = state.hotShowAll ? filtered : filtered.slice(0, 6);
+      const hiddenCnt = Math.max(0, filtered.length - visibleList.length);
+
+      return `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge" style="background:rgba(204,98,51,0.22);border-color:rgba(226,165,95,0.55);">🔥 Горящие окна • Только ближайшие 7 дней (−${hotPct}%)</span>
+              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">Любой день недели Пн–Вс • Код <code>${hotCode}</code></span>
+            </div>
+            <h2 style="margin-top:6px;">Свободные дни на ближайшую неделю с автоскидкой −${hotPct}%</h2>
+          </div>
+
+          <div class="seg-bar" style="min-width:265px;">
+            <button type="button" class="seg-btn ${state.hotFilterLoft==='all'?'active':''}" onclick="setHotLoftFilter('all')">Оба (${allOffers.length})</button>
+            <button type="button" class="seg-btn ${state.hotFilterLoft==='bogdanka'?'active':''}" onclick="setHotLoftFilter('bogdanka')">🟧 БХ (${bogCnt})</button>
+            <button type="button" class="seg-btn ${state.hotFilterLoft==='tekstil'?'active-emerald':''}" onclick="setHotLoftFilter('tekstil')">🟩 Текст. (${tekCnt})</button>
+          </div>
+        </div>
+
+        ${visibleList.length ? `
+          <div class="hot-windows-grid">
+            ${visibleList.map(it => {
+              const badgeLeftTxt = it.daysLeft === 0 ? "🔥 Сегодня!" : (it.daysLeft === 1 ? "⏳ Завтра!" : ("Через " + it.daysLeft + " дн."));
+              return `
+                <div class="hot-win-card ${it.loftKey === 'tekstil' ? 'tek' : ''}">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <span style="font-size:10.5px;font-weight:900;color:${it.loftKey==='tekstil'?'#7CE0B3':'var(--accent-2)'};">
+                        ${it.loftKey==='tekstil'?'🟩 ТЕКСТИЛЬЩИКОВ, 8К16':'🟧 БОГДАНКА, 67'}
+                      </span>
+                      <span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(16,14,12,0.75);color:#FFD6A5;">
+                        ${badgeLeftTxt}
+                      </span>
+                    </div>
+                    <div style="font-size:15.5px;font-weight:900;margin-top:6px;">${it.dateHuman}</div>
+                    <div style="margin-top:6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                      <span style="font-size:12px;color:var(--text-muted);text-decoration:line-through;">${fmt(it.oldDaily)} ₽</span>
+                      <strong style="font-size:19px;font-weight:900;color:#FFF;">${fmt(it.newDaily)} ₽</strong>
+                      <span style="font-size:11px;color:#82D8AE;font-weight:800;">за сутки!</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Или почасовая со скидкой: от ${fmt(it.newHour)} ₽/ч</div>
+                  </div>
+                  <button type="button" class="btn-primary" style="margin-top:4px;padding:10px 12px;font-size:12px;${it.loftKey==='tekstil'?'background:linear-gradient(135deg,#3CA879,#277653);':''}" onclick="claimHotWindow('${it.loftKey}','${it.dateISO}')">
+                    Забрать со скидкой −${hotPct}% →
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : `
+          <div class="subcard" style="margin-top:12px;font-size:12.5px;color:var(--text-muted);">
+            В выбранном зале на ближайшие 7 дней свободных окон нет — переключите фильтр на второй лофт выше.
+          </div>
+        `}
+
+        ${filtered.length > 6 ? `
+          <div style="margin-top:12px;text-align:center;">
+            <button type="button" class="btn-outline" style="color:var(--accent-2);border-color:var(--border-strong);padding:9px 18px;" onclick="toggleHotShowAll()">
+              ${state.hotShowAll ? 'Свернуть список ▲' : ('Показать все окна на 7 дней (ещё ' + hiddenCnt + ') ▼')}
+            </button>
+          </div>
+        ` : ``}
+      `;
+    }
+
+    /* --- 3. УМНЫЙ ПОДБОР СОСЕДНИХ СВОБОДНЫХ ДАТ ПРИ ЗАНЯТОМ СЛОТЕ --- */
+    function findSmartAltDates_(targetIso, curLoft) {
+      const res = [];
+      const wShort = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+      const p = targetIso.split("-").map(Number);
+      if (p.length !== 3) return res;
+      const baseMs = new Date(p[0], p[1] - 1, p[2]).getTime();
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const offsets = [-1, 1, -2, 2, 6, 7, 8, -6, -7, 13, 14];
+      for (let i = 0; i < offsets.length && res.length < 3; i++) {
+        const dt = new Date(baseMs + offsets[i] * 86400000);
+        const iso = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+        if (iso < todayIso) continue;
+        if (!isFullDayBusy(iso, curLoft) && getBusyHoursForDate(iso, curLoft).length === 0) {
+          const rt = getRate(iso, curLoft);
+          const lbl = String(dt.getDate()).padStart(2, "0") + "." + String(dt.getMonth() + 1).padStart(2, "0") + " (" + wShort[dt.getDay()] + ") • " + (rt.daily / 1000) + "к ₽";
+          res.push({ iso: iso, loft: curLoft, label: lbl });
+        }
+      }
+      return res;
+    }
+
+    /* --- 4. ДОПЫ «ПРАЗДНИК ПОД КЛЮЧ» И РЕЖИМ «СКИНУТЬСЯ КОМПАНИЕЙ» --- */
+    window.toggleUpsellAccordion = function() {
+      haptic("light");
+      state.upsellOpen = !state.upsellOpen;
+      if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
+      else render();
+    };
+    window.toggleUpsellItem = function(uId) {
+      haptic("light");
+      const i = state.upsells.indexOf(uId);
+      if (i !== -1) state.upsells.splice(i, 1);
+      else state.upsells.push(uId);
+      if (canPatchCalcInPlace_()) refreshCalcAndFinder_();
+      else render();
+    };
+
+    window.copySplitWithFriends = function() {
+      haptic("success");
+      const c = calc();
+      const lf = LOFTS[state.loft];
+      const perGuest = Math.max(1, Math.round(c.total / Math.max(1, state.guests)));
+      const slotTxt = state.mode === "daily" ? "Сутки 16:00–04:00 (12 часов)" : ("Почасовая " + c.hrs + " ч (" + formatHourlyRangeLabel() + ")");
+      const shareUrl = "https://sd-loft-21.github.io/-sd-loft-21/?utm_source=friends_split#" + state.loft;
+      const msg =
+        "🎉 Ребята, посчитал крутой закрытый лофт 120 м² для нашей тусовки в SD Loft!\n\n" +
+        "📍 Зал: " + lf.shortName + " (" + lf.tag + ")\n" +
+        "📅 Дата: " + fmtDateRu(state.date) + " • " + slotTxt + "\n" +
+        "👥 На компанию: " + state.guests + " чел.\n" +
+        "✅ Включено: караоке с проектором, PlayStation, свет, посуда, уборка и 0 ₽ пробковый сбор (берём любую свою еду и напитки!)\n" +
+        (c.upsellRub > 0 ? "✨ Допы: " + c.upsellLabel + "\n" : "") +
+        "\n💰 Общая сумма: " + fmt(c.total) + " ₽\n" +
+        "🔥 Скидываемся всего по: ~" + fmt(perGuest) + " ₽ с человека!\n\n" +
+        "Посмотреть фото зала: " + shareUrl;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(function() {
+          showToast("🤝 Смета по " + fmt(perGuest) + " ₽/чел. скопирована! Отправьте в чат друзей");
+        }).catch(function() {
+          showToast("Смета готова: по " + fmt(perGuest) + " ₽ с человека!");
+        });
+      } else {
+        showToast("Смета: по " + fmt(perGuest) + " ₽ с человека!");
+      }
+      trackGoal_("SplitWithFriends");
+    };
+
+    /* --- 5. ЗАПИСЬ НА 15-МИНУТНЫЙ ПОКАЗ ЗАЛА (МОДАЛКА + ЛИД В ТГ) --- */
+    window.openViewingModal = function(defaultLoft) {
+      haptic("light");
+      if (defaultLoft) state.vwLoft = defaultLoft;
+      state.viewingModalOpen = true;
+      refreshModalsMount_();
+    };
+    window.closeViewingModal = function() {
+      haptic("light");
+      state.viewingModalOpen = false;
+      refreshModalsMount_();
+    };
+    window.submitViewingRequest = function(ev) {
+      ev.preventDefault();
+      if (!state.vwPhone.trim()) {
+        haptic("error");
+        showToast("Укажите телефон для согласования времени показа");
+        return;
+      }
+      haptic("success");
+      if (state.scriptUrl) {
+        fetch(state.scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            requestType: "viewing",
+            loftId: state.vwLoft,
+            viewWhen: state.vwWhen,
+            eventDateISO: state.date,
+            clientName: state.vwName || "Гость",
+            clientPhone: state.vwPhone,
+            comment: state.vwComment,
+            utmLabel: state.utmLabel
+          })
+        }).catch(function() {});
+      }
+      trackGoal_("ViewingLead");
+      state.viewingModalOpen = false;
+      refreshModalsMount_();
+      showToast("👀 Заявка на показ отправлена! Администратор свяжется с вами в ближайшие минуты.");
+    };
+
+    function renderViewingModal_() {
+      if (!state.viewingModalOpen) return "";
+      return `
+        <div class="viewing-modal-backdrop" onclick="closeViewingModal()">
+          <div class="viewing-modal-box" onclick="event.stopPropagation()">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="badge">👀 Бесплатный осмотр • 15 минут</span>
+              <button type="button" class="btn-outline" style="padding:6px 11px;border-radius:10px;" onclick="closeViewingModal()">✕</button>
+            </div>
+            <h2 style="margin-top:10px;">Посмотрите лофт вживую перед бронью</h2>
+            <p class="muted" style="margin-top:4px;font-size:12.5px;">
+              Покажем зал, включим звук, проектор и клубный свет, ответим на все вопросы по рассадке. Показ ни к чему не обязывает!
+            </p>
+            <form onsubmit="submitViewingRequest(event)" style="margin-top:12px;">
+              <div class="section-lbl" style="margin-top:6px;">Какой зал показать?</div>
+              <div class="seg-bar">
+                <button type="button" class="seg-btn ${state.vwLoft==='bogdanka'?'active':''}" onclick="haptic('light');state.vwLoft='bogdanka';refreshModalsMount_();">🟧 Богданка, 67</button>
+                <button type="button" class="seg-btn ${state.vwLoft==='tekstil'?'active-emerald':''}" onclick="haptic('light');state.vwLoft='tekstil';refreshModalsMount_();">🟩 Текстиль, 8к16</button>
+                <button type="button" class="seg-btn ${state.vwLoft==='both'?'active':''}" onclick="haptic('light');state.vwLoft='both';refreshModalsMount_();">Оба зала</button>
+              </div>
+
+              <div class="section-lbl">Когда вам удобно подъехать?</div>
+              <input class="input" style="margin-top:4px;" placeholder="Например: сегодня в 18:30 или завтра днём" value="${escAttr(state.vwWhen)}" oninput="state.vwWhen=this.value" />
+
+              <div class="chat-grid" style="margin-top:8px;">
+                <input class="input" style="margin-top:0;" placeholder="Ваше имя" value="${escAttr(state.vwName)}" oninput="state.vwName=this.value" required />
+                <input class="input" style="margin-top:0;" type="tel" placeholder="+7 999 000-0000" value="${escAttr(state.vwPhone)}" oninput="state.vwPhone=this.value" required />
+              </div>
+              <input class="input" placeholder="Повод / планируемая дата праздника (необязательно)" value="${escAttr(state.vwComment)}" oninput="state.vwComment=this.value" />
+
+              <button type="submit" class="btn-primary" style="margin-top:14px;">📅 Записаться на живой показ →</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- 6. ШТОРКА «☀️ ДНЕВНОЙ ПРАЗДНИК ↔ 🌙 НОЧНАЯ ВЕЧЕРИНКА» --- */
+    window.onDayNightInput = function(val) {
+      const pct = Math.min(94, Math.max(6, Number(val) || 50));
+      state.dayNightPct = pct;
+      const dayEl = document.getElementById("baDayLayer");
+      const lineEl = document.getElementById("baDividerLine");
+      const knobEl = document.getElementById("baDividerKnob");
+      if (dayEl) dayEl.style.clipPath = "inset(0 " + (100 - pct) + "% 0 0)";
+      if (lineEl) lineEl.style.left = pct + "%";
+      if (knobEl) knobEl.style.left = pct + "%";
+    };
+    window.setDayNightPreset = function(pct) {
+      haptic("light");
+      const rng = document.getElementById("baRangeInp");
+      if (rng) rng.value = pct;
+      window.onDayNightInput(pct);
+    };
+
+    function renderDayNightComparisonCard_(loftKey) {
+      const isTek = loftKey === "tekstil";
+      const dayImg = isTek ? "./t3.jpg" : "./b2.jpg";
+      const nightImg = isTek ? "./t2.jpg" : "./b4.jpg";
+      const pct = state.dayNightPct || 52;
+      return `
+        <section class="card reveal-card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--accent-2);text-transform:uppercase;">Интерактивное сравнение атмосферы</div>
+              <h2 style="margin-top:3px;">Потяните шторку: ☀️ Дневной праздник ↔ 🌙 Ночная вечеринка</h2>
+              <p class="muted" style="margin-top:3px;">Днём светло и просторно для детских ДР и семейных встреч, а вечером включается клубный неон и диско-свет!</p>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-outline" style="padding:7px 12px;" onclick="setDayNightPreset(84)">☀️ День</button>
+              <button type="button" class="btn-outline" style="padding:7px 12px;color:var(--accent-2);border-color:var(--border-strong);" onclick="setDayNightPreset(16)">🌙 Ночь</button>
+            </div>
+          </div>
+
+          <div class="ba-slider-box">
+            <div class="ba-layer ba-night">
+              <img src="${nightImg}" alt="Ночная вечеринка в SD Loft" onerror="this.style.display='none'" />
+            </div>
+            <div id="baDayLayer" class="ba-layer ba-day" style="clip-path:inset(0 ${100 - pct}% 0 0);">
+              <img src="${dayImg}" alt="Дневной праздник в SD Loft" onerror="this.style.display='none'" />
+            </div>
+            <span class="ba-tag-left">☀️ Днём: детские ДР и банкеты</span>
+            <span class="ba-tag-right">🌙 Ночью: неон и танцы 24/7</span>
+            <div id="baDividerLine" class="ba-line" style="left:${pct}%;"></div>
+            <div id="baDividerKnob" class="ba-knob" style="left:${pct}%;">↔</div>
+            <input id="baRangeInp" type="range" min="6" max="94" value="${pct}" aria-label="Сравнение день и ночь" class="ba-range-overlay" oninput="onDayNightInput(this.value)" />
+          </div>
+        </section>
+      `;
+    }
+
+    /* --- 7. ИНТЕРАКТИВНЫЙ 2D-ПЛАН С ТОЧКАМИ КАМЕР И ПЕРЕКЛЮЧАТЕЛЕМ РАССАДКИ --- */
+    window.setFloorplanLayout = function(modeStr, loftKey) {
+      haptic("light");
+      state.fpLayout = modeStr;
+      const mount = document.getElementById("floorplanInteractiveMount");
+      if (mount) mount.innerHTML = renderInteractiveFloorplanInner_(loftKey);
+      else render();
+    };
+    window.clickFloorplanPin = function(zoneIndex) {
+      window.setZone(zoneIndex);
+      const pv = document.getElementById("zonePreviewBox");
+      if (pv) pv.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    function renderInteractiveFloorplanInner_(loftKey) {
+      const isBog = loftKey === "bogdanka";
+      const isBanquet = state.fpLayout !== "party";
+      const layoutHint = isBanquet
+        ? "🍽 Режим «Банкет»: комфортная посадка за общим столом и диванами до 25–30 гостей + свободная зона для караоке и тостов."
+        : "🪩 Режим «Фуршет и Вечеринка»: столы сдвигаются под фуршетную линию — открывается большой танцпол до 45–50 гостей!";
+
+      const mapBoxes = isBog ? `
+        <div class="floorplan">
+          <div class="fp-box" style="grid-column:span 3;">
+            <span>Кухня с раковиной, СВЧ и холодильником</span>
+            <button type="button" class="fp-pin ${state.zoneIdx===6?'active':''}" onclick="clickFloorplanPin(6)">📷 07. Кухня</button>
+          </div>
+          <div class="fp-box" style="grid-column:span 6;">
+            <span>Лаунж с неоном + ТВ PlayStation и 3D Infinity Table</span>
+            <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="fp-pin ${state.zoneIdx===3?'active':''}" onclick="clickFloorplanPin(3)">📷 04. Лаунж</button>
+              <button type="button" class="fp-pin ${state.zoneIdx===4?'active':''}" onclick="clickFloorplanPin(4)">📷 05. PS + 3D</button>
+            </div>
+          </div>
+          <div class="fp-box highlight" style="grid-column:span 3;">
+            <span>Мангальная зона во дворе + шампуры (0 ₽)</span>
+            <button type="button" class="fp-pin ${state.zoneIdx===2?'active':''}" onclick="clickFloorplanPin(2)">📷 03. Мангал</button>
+          </div>
+          <div class="fp-box" style="grid-column:span 3;">
+            <span>Отдельный вход, гардероб и свой санузел</span>
+          </div>
+          <div class="fp-box highlight" style="grid-column:span 9;">
+            <span>${isBanquet ? 'Единый Open Space 12×10 м (120 м²): длинный банкетный стол на 24+ мест + экран караоке' : 'Фуршетная расстановка 120 м²: максимум места под танцпол до 50 чел., свет и караоке-проектор'}</span>
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:2px;">
+              <button type="button" class="fp-pin ${state.zoneIdx===0?'active':''}" onclick="clickFloorplanPin(0)">📷 01. Общий зал</button>
+              <button type="button" class="fp-pin ${state.zoneIdx===1?'active':''}" onclick="clickFloorplanPin(1)">📷 02. Стол</button>
+              <button type="button" class="fp-pin ${state.zoneIdx===5?'active':''}" onclick="clickFloorplanPin(5)">📷 06. Караоке</button>
+            </div>
+          </div>
+        </div>
+      ` : `
+        <div class="floorplan">
+          <div class="fp-box" style="grid-column:span 3;">
+            <span>Прихожая, волновое зеркало и свой WC</span>
+            <button type="button" class="fp-pin ${state.zoneIdx===6?'active':''}" onclick="clickFloorplanPin(6)">📷 07. Холл</button>
+          </div>
+          <div class="fp-box highlight" style="grid-column:span 5;">
+            <span>Смежный зал №2: Лаунж «Марс» + PlayStation</span>
+            <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="fp-pin ${state.zoneIdx===3?'active':''}" onclick="clickFloorplanPin(3)">📷 04. Марс</button>
+              <button type="button" class="fp-pin ${state.zoneIdx===4?'active':''}" onclick="clickFloorplanPin(4)">📷 05. Игровая PS</button>
+            </div>
+          </div>
+          <div class="fp-box" style="grid-column:span 4;">
+            <span>Кухонный уголок, посуда, СВЧ и кальянная станция</span>
+            <button type="button" class="fp-pin ${state.zoneIdx===5?'active':''}" onclick="clickFloorplanPin(5)">📷 06. Кухня</button>
+          </div>
+          <div class="fp-box highlight" style="grid-column:span 12;">
+            <span>${isBanquet ? 'Основной зал №1 (общая 120 м²): банкетный стол + 4 изумрудных дивана, экран караоке и диско-свет' : 'Фуршет + Вечеринка (до 50 чел.): открытый танцпол в зале №1 с диско-светом + лаунж-чилл в зале №2'}</span>
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:2px;">
+              <button type="button" class="fp-pin ${state.zoneIdx===0?'active':''}" onclick="clickFloorplanPin(0)">📷 01. Изумрудный зал</button>
+              <button type="button" class="fp-pin ${state.zoneIdx===1?'active':''}" onclick="clickFloorplanPin(1)">📷 02. Клубный свет</button>
+              <button type="button" class="fp-pin ${state.zoneIdx===2?'active':''}" onclick="clickFloorplanPin(2)">📷 03. Зеркало</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      return `
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--accent-2);text-transform:uppercase;">Интерактивная 2D-схема • Нажмите на 📷 точку обзора</div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">${layoutHint}</div>
+            </div>
+            <div class="seg-bar" style="min-width:260px;">
+              <button type="button" class="seg-btn ${isBanquet?'active':''}" onclick="setFloorplanLayout('banquet','${loftKey}')">🍽 Банкет (до 30)</button>
+              <button type="button" class="seg-btn ${!isBanquet?'active':''}" onclick="setFloorplanLayout('party','${loftKey}')">🪩 Фуршет (до 50)</button>
+            </div>
+          </div>
+          ${mapBoxes}
+        </div>
+      `;
+    }
+
+    /* --- 8. ГЕНЕРАТОР СТИЛЬНОГО ПРИГЛАСИТЕЛЬНОГО ДЛЯ ГОСТЕЙ (PNG 1080×1350 + ТЕКСТ) --- */
+    function renderInviteCardPreviewInner_() {
+      const isTek = state.invLoft === "tekstil";
+      const lf = LOFTS[state.invLoft];
+      return `
+        <div class="invite-preview-card ${isTek ? 'tek' : ''}">
+          <div>
+            <div style="font-size:10px;font-weight:900;letter-spacing:0.14em;color:${isTek?'#7CE0B3':'var(--accent-2)'};text-transform:uppercase;">
+              ✦ ПРИГЛАШЕНИЕ НА ВЕЧЕРИНКУ • SD LOFT ✦
+            </div>
+            <div style="font-size:23px;font-weight:900;margin-top:12px;line-height:1.18;">
+              ${escAttr(state.invTitle || "Праздничный вечер")}
+            </div>
+            <div style="margin-top:14px;display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+              <span class="badge" style="font-size:12px;padding:6px 13px;">📅 ${fmtDateRu(state.date)}</span>
+              <span class="badge" style="font-size:12px;padding:6px 13px;">⏰ Сбор в ${escAttr(state.invTime || "16:30")}</span>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;padding:12px;border-radius:16px;background:rgba(14,12,10,0.72);border:1px solid var(--border-soft);">
+            <div style="font-size:13.5px;font-weight:900;color:#FFF;">📍 г. Чебоксары, ул. ${lf.shortName}</div>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">Приватный лофт 120 м² • Караоке • PlayStation • Диско-свет</div>
+            ${state.invNote ? `<div style="font-size:12px;color:#E8DFD3;margin-top:8px;font-style:italic;">«${escAttr(state.invNote)}»</div>` : ``}
+          </div>
+
+          <div style="font-size:10.5px;color:var(--text-muted);margin-top:12px;letter-spacing:0.04em;">
+            Своя парковка у входа • Свои напитки и закуски 0 ₽
+          </div>
+        </div>
+      `;
+    }
+
+    window.onInviteFieldInput = function(field, val) {
+      state[field] = val;
+      const box = document.getElementById("inviteCardPreviewMount");
+      if (box) box.innerHTML = renderInviteCardPreviewInner_();
+    };
+
+    window.copyInviteText = function() {
+      haptic("success");
+      const lf = LOFTS[state.invLoft];
+      const mapLink = state.invLoft === "tekstil" ? CONFIG.DGIS_TEKSTIL : CONFIG.DGIS_BOGDANKA;
+      const siteInviteUrl = "https://sd-loft-21.github.io/-sd-loft-21/?utm_source=guest_invite#" + state.invLoft;
+      const txt =
+        "🎉 Друзья, приглашаю вас на праздник: " + (state.invTitle || "Вечеринка в SD Loft") + "!\n\n" +
+        "📅 Дата: " + fmtDateRu(state.date) + "\n" +
+        "⏰ Сбор гостей: " + (state.invTime || "16:30") + "\n" +
+        "📍 Место: приватное пространство SD Loft (г. Чебоксары, ул. " + lf.shortName + ", зал 120 м²)\n" +
+        "🧭 Маршрут в 2ГИС: " + mapLink + "\n" +
+        (state.invNote ? ("\n💬 Пожелание: " + state.invNote + "\n") : "") +
+        "\n✨ В нашем распоряжении весь закрытый лофт: караоке на большом экране, PlayStation, клубный свет" +
+        (state.invLoft === "bogdanka" ? " и своя мангальная зона!" : " и лаунж-зал «Марс»!") +
+        "\nПосмотреть фото зала: " + siteInviteUrl;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function() {});
+      }
+      trackGoal_("InviteGenerated");
+      showToast("💌 Текст приглашения с картой проезда скопирован!");
+    };
+
+    window.downloadInvitePng = function() {
+      haptic("success");
+      try {
+        const cv = document.createElement("canvas");
+        cv.width = 1080;
+        cv.height = 1350;
+        const ctx = cv.getContext("2d");
+        const isTek = state.invLoft === "tekstil";
+        const lf = LOFTS[state.invLoft];
+
+        const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
+        bg.addColorStop(0, isTek ? "#13221C" : "#221813");
+        bg.addColorStop(0.55, "#120F0D");
+        bg.addColorStop(1, "#0B0908");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        const glow = ctx.createRadialGradient(820, 220, 20, 820, 220, 520);
+        glow.addColorStop(0, isTek ? "rgba(66,179,130,0.34)" : "rgba(226,165,95,0.34)");
+        glow.addColorStop(1, "rgba(18,15,13,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        ctx.strokeStyle = isTek ? "rgba(66,179,130,0.65)" : "rgba(226,165,95,0.65)";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.roundRect(56, 56, 968, 1238, 48);
+        ctx.stroke();
+
+        ctx.fillStyle = isTek ? "#7CE0B3" : "#E2A55F";
+        ctx.font = "800 30px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("✦  ПРИГЛАШЕНИЕ НА ПРАЗДНИК • SD LOFT  ✦", 540, 175);
+
+        ctx.fillStyle = "#F7F2EB";
+        ctx.font = "900 72px sans-serif";
+        const rawTitle = String(state.invTitle || "Праздничный вечер").slice(0, 38);
+        ctx.fillText(rawTitle, 540, 340);
+
+        ctx.fillStyle = "rgba(255,244,230,0.08)";
+        ctx.beginPath();
+        ctx.roundRect(130, 440, 820, 220, 34);
+        ctx.fill();
+
+        ctx.fillStyle = "#E2A55F";
+        ctx.font = "800 48px sans-serif";
+        ctx.fillText("📅 " + fmtDateRu(state.date) + "   •   ⏰ " + (state.invTime || "16:30"), 540, 540);
+        ctx.fillStyle = "#BFB3A4";
+        ctx.font = "700 30px sans-serif";
+        ctx.fillText("Ждём вас без опозданий в закрытом лофте 120 м²", 540, 610);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "900 44px sans-serif";
+        ctx.fillText("📍 г. Чебоксары, ул. " + lf.shortName, 540, 790);
+
+        ctx.fillStyle = isTek ? "#82D8AE" : "#E2A55F";
+        ctx.font = "700 31px sans-serif";
+        ctx.fillText(isTek ? "2 смежных зала • Караоке • PlayStation • Лаунж «Марс»" : "Open Space 120 м² • Караоке • PlayStation • Мангал во дворе", 540, 855);
+
+        if (state.invNote) {
+          ctx.fillStyle = "#EAE2D7";
+          ctx.font = "italic 600 32px sans-serif";
+          const noteClean = "«" + String(state.invNote).slice(0, 56) + "»";
+          ctx.fillText(noteClean, 540, 995);
+        }
+
+        ctx.fillStyle = "#A69A8C";
+        ctx.font = "700 26px sans-serif";
+        ctx.fillText("Свободная парковка у входа • Шумим 24/7 • sd-loft-21.github.io", 540, 1205);
+
+        const a = document.createElement("a");
+        a.download = "SD_Loft_Invite_" + state.date + ".png";
+        a.href = cv.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        trackGoal_("InviteGenerated");
+        showToast("📥 Стильная открытка PNG сохранена на устройство!");
+      } catch (_) {
+        window.copyInviteText();
+      }
+    };
+
+    function renderInviteStudioSection_() {
+      return `
+        <section class="card reveal-card" id="inviteStudioSection">
+          <div style="font-size:11px;font-weight:800;color:var(--accent-2);text-transform:uppercase;">Бесплатный конструктор для организатора</div>
+          <h2 style="margin-top:4px;">💌 Создайте стильное пригласительное для ваших гостей за 10 секунд</h2>
+          <p class="muted" style="margin-top:4px;">Скачайте готовую фирменную открытку PNG для Сторис / чата или скопируйте текст приглашения с точным маршрутом 2ГИС:</p>
+
+          <div class="grid-2" style="margin-top:14px;">
+            <div>
+              <div class="section-lbl" style="margin-top:0;">1. Выберите зал и дату</div>
+              <div class="seg-bar">
+                <button type="button" class="seg-btn ${state.invLoft==='bogdanka'?'active':''}" onclick="haptic('light');onInviteFieldInput('invLoft','bogdanka');render();">🟧 Богданка, 67</button>
+                <button type="button" class="seg-btn ${state.invLoft==='tekstil'?'active-emerald':''}" onclick="haptic('light');onInviteFieldInput('invLoft','tekstil');render();">🟩 Текстиль, 8к16</button>
+              </div>
+              <div class="chat-grid" style="margin-top:8px;">
+                <input type="date" class="input" style="margin-top:0;" value="${state.date}" onchange="setDate(this.value);onInviteFieldInput('invLoft',state.invLoft);" />
+                <input class="input" style="margin-top:0;" placeholder="Время сбора (16:30)" value="${escAttr(state.invTime)}" oninput="onInviteFieldInput('invTime',this.value)" />
+              </div>
+
+              <div class="section-lbl">2. Повод / Имя именинника и пожелание</div>
+              <input class="input" style="margin-top:4px;" placeholder="Например: День рождения Александра!" value="${escAttr(state.invTitle)}" oninput="onInviteFieldInput('invTitle',this.value)" />
+              <input class="input" placeholder="Дресс-код или пожелание гостям" value="${escAttr(state.invNote)}" oninput="onInviteFieldInput('invNote',this.value)" />
+
+              <div class="chat-grid" style="margin-top:12px;">
+                <button type="button" class="btn-primary" style="margin-top:0;padding:12px;" onclick="downloadInvitePng()">📥 Скачать открытку PNG</button>
+                <button type="button" class="btn-outline" style="border-color:var(--border-strong);color:var(--accent-2);" onclick="copyInviteText()">📋 Скопировать текст + 2ГИС</button>
+              </div>
+            </div>
+
+            <div id="inviteCardPreviewMount">
+              ${renderInviteCardPreviewInner_()}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* --- 9. ШАХМАТКА И ДЕТАЛИ БРОНЕЙ В ЗАКРЫТОМ ПУЛЬТЕ (?mode=staff) --- */
+    window.loadStaffChessBookings = function(forceToast) {
+      if (!state.scriptUrl || !state.staffPinOk) return;
+      state.chessLoading = true;
+      render();
+      const sep = state.scriptUrl.indexOf("?") === -1 ? "?" : "&";
+      const url = state.scriptUrl + sep + "staff_bookings=1&pin=" + encodeURIComponent(CONFIG.ADMIN_PIN) + "&t=" + Date.now();
+      fetch(url)
+        .then(r => r.json())
+        .then(d => {
+          state.chessLoading = false;
+          state.chessLoadedOnce = true;
+          if (d && d.ok && Array.isArray(d.bookings)) {
+            state.staffBookings = d.bookings;
+            if (forceToast) showToast("📋 Шахматка обновлена (" + d.bookings.length + " активных броней)");
+          }
+          render();
+        })
+        .catch(() => {
+          state.chessLoading = false;
+          render();
+        });
+    };
+
+    window.openStaffChessTab = function() {
+      haptic("light");
+      state.staffSubTab = "chess";
+      if (!state.chessLoadedOnce && !state.chessLoading) {
+        window.loadStaffChessBookings(false);
+      } else {
+        render();
+      }
+    };
+
+    window.shiftChessMonth = function(delta) {
+      haptic("light");
+      let m = state.chessMonth + delta;
+      let y = state.chessYear;
+      if (m < 0) { m = 11; y--; }
+      if (m > 11) { m = 0; y++; }
+      state.chessYear = y;
+      state.chessMonth = m;
+      render();
+    };
+
+    window.selectChessDate = function(iso) {
+      haptic("light");
+      state.chessSelDate = iso;
+      render();
+    };
+
+    window.runStaffBookingQuickOp = function(bookingId, opCode, labelMsg) {
+      if (!state.scriptUrl) return;
+      haptic("success");
+      fetch(state.scriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          staffAction: "booking_quick_op",
+          pin: CONFIG.ADMIN_PIN,
+          bookingId: bookingId,
+          op: opCode,
+          who: state.stWho || "Пульт"
+        })
+      }).catch(function() {});
+      showToast("⚡ " + labelMsg + " (" + bookingId + ")");
+      setTimeout(function() {
+        window.loadStaffChessBookings(false);
+        loadLiveBlocked();
+      }, 1700);
+    };
+
+    function renderStaffBookingCardHtml_(b) {
+      const isTek = b.loftKey === "tekstil";
+      const cleanDigits = String(b.phone || "").replace(/\D/g, "");
+      const normDigits = cleanDigits.length === 11 && cleanDigits[0] === "8" ? ("7" + cleanDigits.slice(1)) : cleanDigits;
+      const isWait = b.status.indexOf("Ожидает") !== -1;
+      const isOwn = b.status.indexOf("своих") !== -1;
+      const badgeCls = isWait ? "avail-part" : (b.remDueRub > 0 ? "avail-busy" : "avail-free");
+      const badgeTxt = isOwn ? "🤝 Для своих (0 ₽)" : (isWait ? "🟡 Ждём пред. 3 000 ₽" : (b.remDueRub > 0 ? ("🟠 Взять: " + fmt(b.remDueRub) + " ₽ + залог 3к") : "🟢 Оплачено 100%"));
+
+      return `
+        <div class="subcard" style="margin-top:9px;padding:13px;border-color:${isTek?'rgba(66,179,130,0.4)':'rgba(226,165,95,0.38)'};">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:11px;font-weight:900;color:${isTek?'#7CE0B3':'var(--accent-2)'};">
+              ${isTek?'🟩 Текстиль, 8к16':'🟧 Богданка, 67'} • ${b.id}
+            </span>
+            <span class="avail-tag ${badgeCls}" style="font-size:10px;">${badgeTxt}</span>
+          </div>
+          <div style="font-size:14.5px;font-weight:900;margin-top:5px;">
+            📅 ${fmtDateRu(b.dateISO)} • ⏰ ${escAttr(b.slot)} (${b.guests} чел.)
+          </div>
+          <div style="font-size:12.5px;margin-top:4px;">
+            👤 <strong>${escAttr(b.guestName)}</strong> ${b.phone && b.phone !== '-' ? `• 📞 <code>${escAttr(b.phone)}</code>` : ``}
+          </div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">
+            Договор: <strong>${fmt(b.totalRub)} ₽</strong> | Внесено: <strong>${fmt(b.prepayRub + b.topupRub)} ₽</strong> (${escAttr(b.whoPaid)})
+            ${b.hookahRub > 0 ? ` • 💨 Кальян` : ``}
+          </div>
+          ${b.comment ? `<div style="font-size:11px;color:var(--text-muted);margin-top:3px;">💬 ${escAttr(b.comment)}</div>` : ``}
+
+          ${normDigits.length === 11 ? `
+            <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap;">
+              <a href="tel:+${normDigits}" class="btn-outline" style="padding:6px 10px;font-size:11px;color:#FFF;">📞 Позвонить</a>
+              <a href="https://t.me/+${normDigits}" target="_blank" class="btn-outline" style="padding:6px 10px;font-size:11px;color:var(--accent-2);">✈️ Telegram</a>
+              <a href="https://wa.me/${normDigits}" target="_blank" class="btn-outline" style="padding:6px 10px;font-size:11px;color:#82D8AE;">💬 WhatsApp</a>
+            </div>
+          ` : ``}
+
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;padding-top:9px;border-top:1px solid var(--border-soft);">
+            ${isWait ? `<button type="button" class="btn-outline" style="padding:6px 9px;font-size:11px;border-color:rgba(66,179,130,0.5);color:#82D8AE;" onclick="runStaffBookingQuickOp('${b.id}','CONFIRM','Предоплата 3 000 ₽ подтверждена')">✅ Пред. 3к</button>` : ``}
+            ${!isOwn && b.remDueRub > 0 ? `<button type="button" class="btn-outline" style="padding:6px 9px;font-size:11px;border-color:var(--border-strong);color:var(--accent-2);" onclick="runStaffBookingQuickOp('${b.id}','PAYFULL','Доплата и залог приняты')">💳 Доплата+Залог</button>` : ``}
+            ${!isOwn ? `<button type="button" class="btn-outline" style="padding:6px 9px;font-size:11px;" onclick="runStaffBookingQuickOp('${b.id}','ADDHOOKAH','Добавлен кальян +1 000 ₽')">💨 +Кальян</button>` : ``}
+            <button type="button" class="btn-outline" style="padding:6px 9px;font-size:11px;" onclick="runStaffBookingQuickOp('${b.id}','MEMO','Памятка гостю отправлена в группу')">📋 Памятка в чат</button>
+            ${!isOwn && b.status !== 'Завершена' ? `<button type="button" class="btn-outline" style="padding:6px 9px;font-size:11px;" onclick="runStaffBookingQuickOp('${b.id}','DEPRET','Залог закрыт + шаблон Авито в чат')">💸 Залог возвращён</button>` : ``}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStaffChessTab_() {
+      const y = state.chessYear;
+      const m = state.chessMonth;
+      const first = new Date(y, m, 1);
+      const offset = (first.getDay() + 6) % 7;
+      const totalDays = new Date(y, m + 1, 0).getDate();
+
+      const filtered = state.staffBookings.filter(b => state.chessLoft === "all" || b.loftKey === state.chessLoft);
+      const byDate = {};
+      filtered.forEach(function(b) {
+        if (!byDate[b.dateISO]) byDate[b.dateISO] = [];
+        byDate[b.dateISO].push(b);
+      });
+
+      let gridHtml = "";
+      for (let i = 0; i < offset; i++) gridHtml += "<div></div>";
+      for (let d = 1; d <= totalDays; d++) {
+        const ds = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+        const arr = byDate[ds] || [];
+        const isSel = state.chessSelDate === ds;
+        let cellCls = "chess-cell" + (isSel ? " sel" : "");
+        if (arr.length > 0) {
+          const hasWait = arr.some(x => x.status.indexOf("Ожидает") !== -1);
+          const hasDue = arr.some(x => x.remDueRub > 0);
+          cellCls += hasWait ? " has-wait" : (hasDue ? " has-due" : " has-paid");
+        }
+        const dots = arr.map(x => `<span class="chess-dot" style="background:${x.loftKey==='tekstil'?'#42B382':'#E2A55F'};"></span>`).join("");
+        gridHtml += `
+          <button type="button" class="${cellCls}" onclick="selectChessDate('${ds}')">
+            <span style="font-size:12.5px;font-weight:900;">${d}</span>
+            <div class="chess-dots">${dots || '<span style="font-size:8px;color:rgba(166,154,140,0.35);">своб</span>'}</div>
+          </button>
+        `;
+      }
+
+      const selBookings = byDate[state.chessSelDate] || [];
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const upcoming = filtered.filter(b => b.dateISO >= todayIso).slice(0, 12);
+
+      return `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;">
+            <div class="seg-bar" style="flex:1;">
+              <button type="button" class="seg-btn ${state.chessLoft==='all'?'active':''}" onclick="haptic('light');state.chessLoft='all';render();">Оба зала</button>
+              <button type="button" class="seg-btn ${state.chessLoft==='bogdanka'?'active':''}" onclick="haptic('light');state.chessLoft='bogdanka';render();">🟧 БХ</button>
+              <button type="button" class="seg-btn ${state.chessLoft==='tekstil'?'active-emerald':''}" onclick="haptic('light');state.chessLoft='tekstil';render();">🟩 Текст.</button>
+            </div>
+            <button type="button" class="btn-outline" style="padding:9px 11px;border-radius:13px;" onclick="loadStaffChessBookings(true)">
+              ${state.chessLoading ? '⏳' : '🔄'}
+            </button>
+          </div>
+
+          <div class="cal-box" style="margin-top:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <button type="button" class="btn-outline" style="padding:5px 12px;font-size:15px;" onclick="shiftChessMonth(-1)">‹</button>
+              <strong style="font-size:13px;color:var(--accent-2);">${MONTH_NAMES_RU[m]} ${y}</strong>
+              <button type="button" class="btn-outline" style="padding:5px 12px;font-size:15px;" onclick="shiftChessMonth(1)">›</button>
+            </div>
+            <div class="cal-weekdays"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
+            <div class="cal-grid">${gridHtml}</div>
+            <div style="display:flex;justify-content:center;gap:10px;margin-top:8px;font-size:10px;color:var(--text-muted);flex-wrap:wrap;">
+              <span>🟧 Точка БХ</span>
+              <span>🟩 Точка Текстиль</span>
+              <span>🟠 Есть доплата</span>
+              <span>🟢 Оплачено</span>
+            </div>
+          </div>
+
+          <div class="section-lbl">Выбрана дата: ${fmtDateRu(state.chessSelDate)}</div>
+          ${state.chessLoading && !state.staffBookings.length ? `
+            <div class="subcard" style="text-align:center;color:var(--text-muted);font-size:12.5px;">⏳ Загружаю карточки гостей из таблицы...</div>
+          ` : (selBookings.length ? selBookings.map(renderStaffBookingCardHtml_).join("") : `
+            <div class="subcard" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span style="font-size:12.5px;color:var(--text-muted);">На ${fmtDateRu(state.chessSelDate)} броней нет — дата свободна!</span>
+              <button type="button" class="btn-outline" style="padding:7px 11px;color:var(--accent-2);border-color:var(--border-strong);white-space:nowrap;" onclick="state.stDate='${state.chessSelDate}';recalcStaffRent();state.staffSubTab='booking';render();">➕ Внести бронь</button>
+            </div>
+          `)}
+
+          ${upcoming.length ? `
+            <div class="section-lbl" style="margin-top:16px;">Ближайшие заезды по расписанию (${upcoming.length})</div>
+            ${upcoming.map(renderStaffBookingCardHtml_).join("")}
+          ` : ``}
+        </div>
+      `;
+    }
+
+
     function renderCalcSummaryInnerHtml_() {
       const c = calc();
       const lf = LOFTS[state.loft];
@@ -3229,6 +4841,7 @@
         <div class="row"><span>Гости (${state.guests} чел.):</span><strong>${c.gExtra>0?'+'+fmt(c.gExtra)+' ₽':'0 ₽'}</strong></div>
         ${c.hookahRub>0 ? `<div class="row"><span>Кальян:</span><strong>+${fmt(c.hookahRub)} ₽</strong></div>` : ``}
         ${c.techRub>0 ? `<div class="row"><span>Технический час:</span><strong>+${fmt(c.techRub)} ₽</strong></div>` : ``}
+        ${c.upsellRub>0 ? `<div class="row"><span>Праздник под ключ (${escAttr(c.upsellLabel)}):</span><strong>+${fmt(c.upsellRub)} ₽</strong></div>` : ``}
         ${state.promoPct>0 ? `<div class="row" style="color:var(--emerald);font-weight:800;"><span>Промокод ${escAttr(state.promoCode)} (−${state.promoPct}%):</span><span>−${fmt(c.disc)} ₽</span></div>` : ``}
 
         <div style="font-size:11px;color:#82D8AE;padding:9px 0;border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);margin:9px 0;">
@@ -3265,9 +4878,13 @@
           <button type="submit" class="btn-primary" ${fullBusy?'disabled':''}>${fullBusy ? 'Дата занята — выберите другую' : 'Забронировать дату →'}</button>
         </form>
 
-        <div class="chat-grid" style="margin-top:12px;">
-          <button type="button" class="btn-outline" style="color:var(--accent-2);" onclick="sendToChat('Telegram')">Написать в Telegram</button>
-          <button type="button" class="btn-outline" style="color:#82D8AE;" onclick="sendToChat('WhatsApp')">Написать в WhatsApp</button>
+        <div class="chat-grid" style="margin-top:10px;">
+          <button type="button" class="btn-outline" style="border-color:rgba(66,179,130,0.45);color:#98ECC4;" onclick="copySplitWithFriends()">🤝 Скинуться (по ~${fmt(perGuest)} ₽)</button>
+          <button type="button" class="btn-outline" style="color:var(--accent-2);border-color:var(--border-strong);" onclick="openViewingModal('${state.loft}')">👀 Показ зала 15 мин</button>
+        </div>
+        <div class="chat-grid" style="margin-top:8px;">
+          <button type="button" class="btn-outline" onclick="sendToChat('Telegram')">✈️ В Telegram</button>
+          <button type="button" class="btn-outline" onclick="sendToChat('WhatsApp')">💬 В WhatsApp</button>
         </div>
       `;
     }
@@ -3329,12 +4946,21 @@
               </div>
             </div>
 
-            ${fullBusy ? `
-              <div class="subcard" style="margin-top:12px;border-color:rgba(204,98,51,0.55);background:rgba(204,98,51,0.13);">
-                <div style="font-weight:800;font-size:13px;color:var(--accent-2);">На ${fmtDateRu(state.date)} зал «${lf.shortName}» уже занят.</div>
-                ${otherFree ? `<button type="button" class="btn-primary" style="margin-top:9px;padding:11px;" onclick="setLoft('${other}')">Переключить на свободный: ${LOFTS[other].shortName} →</button>` : ``}
-              </div>
-            ` : ``}
+            ${fullBusy ? (() => {
+              const altDates = findSmartAltDates_(state.date, state.loft);
+              return `
+                <div class="subcard" style="margin-top:12px;border-color:rgba(204,98,51,0.55);background:rgba(204,98,51,0.13);">
+                  <div style="font-weight:800;font-size:13px;color:var(--accent-2);">На ${fmtDateRu(state.date)} зал «${lf.shortName}» уже занят.</div>
+                  ${otherFree ? `<button type="button" class="btn-primary" style="margin-top:9px;padding:11px;" onclick="setLoft('${other}')">🟢 Свободен 2-й зал на эту же дату: ${LOFTS[other].shortName} →</button>` : ``}
+                  ${altDates.length ? `
+                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:9px;font-weight:700;">Ближайшие свободные даты этого зала в 1 клик:</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+                      ${altDates.map(ad => `<button type="button" class="alt-date-chip" onclick="setDate('${ad.iso}')">🟢 ${ad.label}</button>`).join("")}
+                    </div>
+                  ` : ``}
+                </div>
+              `;
+            })() : ``}
 
             ${partBusy ? `
               <div class="subcard" style="margin-top:12px;border-color:rgba(226,165,95,0.45);">
@@ -3386,6 +5012,26 @@
                   <span>🔧 Тех. час декораторам (+${fmt(Math.round(c.r.hour*0.5))} ₽)</span>
                   <span class="ios-switch"></span>
                 </div>
+              </div>
+
+              <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft);">
+                <button type="button" style="width:100%;background:none;border:none;color:var(--accent-2);font-size:12px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;" onclick="toggleUpsellAccordion()">
+                  <span>✨ Допы «Праздник под ключ» ${state.upsells.length ? ('(выбрано: ' + state.upsells.length + ')') : '(шары, фуршет, фото, DJ)'}</span>
+                  <span>${state.upsellOpen ? 'Свернуть ▲' : 'Выбрать ▼'}</span>
+                </button>
+                ${state.upsellOpen ? `
+                  <div class="upsell-list">
+                    ${PARTNER_UPSELLS.map(u => {
+                      const act = state.upsells.indexOf(u.id) !== -1;
+                      return `
+                        <button type="button" class="upsell-item ${act?'active':''}" onclick="toggleUpsellItem('${u.id}')">
+                          <span>${u.icon} ${u.name}</span>
+                          <strong style="color:${act?'#98ECC4':'var(--accent-2)'};">${act ? '✓ +' : '+'}${fmt(u.price)} ₽</strong>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                ` : ``}
               </div>
             </div>
           </div>
@@ -3498,6 +5144,8 @@
       if (calcEl) calcEl.innerHTML = renderCalculatorInnerHtml_(window.__lastCalcHeading);
       const finderMount = document.getElementById("finderWidgetMount");
       if (finderMount) finderMount.innerHTML = renderFinderWidgetInner_();
+      const hotMount = document.getElementById("hotWindowsMount");
+      if (hotMount) hotMount.innerHTML = renderHotWindowsInner_();
       updateFloatingBarText_();
     }
 
@@ -3595,8 +5243,11 @@
               <button type="button" class="btn-primary" style="width:auto;margin-top:0;padding:14px 22px;" onclick="document.getElementById('finderSectionCard').scrollIntoView({behavior:'smooth'})">
                 ⚡ Проверить свободную дату →
               </button>
-              <button type="button" class="btn-outline" style="background:rgba(18,15,13,0.75);backdrop-filter:blur(12px);padding:13px 18px;border-color:rgba(226,165,95,0.45);color:#FFF;" onclick="openLightbox('bogdanka', 0)">
-                🎬 Смотреть фототур залов
+              <button type="button" class="btn-outline" style="background:rgba(18,15,13,0.75);backdrop-filter:blur(12px);padding:13px 18px;border-color:rgba(226,165,95,0.45);color:#FFF;" onclick="openStoryModal(0)">
+                ▶ Сторис со звуком
+              </button>
+              <button type="button" class="btn-outline" style="background:rgba(18,15,13,0.75);backdrop-filter:blur(12px);padding:13px 18px;color:var(--accent-2);" onclick="openViewingModal('both')">
+                👀 Показ зала 15 мин
               </button>
             </div>
 
@@ -3606,6 +5257,16 @@
               <div class="glass-utp-box"><div class="utp-val">Караоке + PS</div><div class="utp-lbl" style="color:#D5C9BA;">Проектор, свет и звук в цене</div></div>
               <div class="glass-utp-box"><div class="utp-val">Шумим 24/7</div><div class="utp-lbl" style="color:#D5C9BA;">Нежилые здания без соседей</div></div>
             </div>
+          </div>
+        </section>
+
+        <!-- КРУЖОЧКИ-СТОРИС (ЖИВАЯ АТМОСФЕРА СО ЗВУКОМ) -->
+        ${renderStoriesStrip_()}
+
+        <!-- АВТОВИТРИНА «🔥 ГОРЯЩИЕ ОКНА −15%» -->
+        <section class="card reveal-card is-visible" id="hotWindowsSection" style="border-color:rgba(226,165,95,0.38);">
+          <div id="hotWindowsMount">
+            ${renderHotWindowsInner_()}
           </div>
         </section>
 
@@ -3751,6 +5412,8 @@
           </div>
         </section>
 
+        ${renderDayNightComparisonCard_(state.loft)}
+
         <!-- 6. ОТЗЫВЫ ГОСТЕЙ -->
         <section class="card reveal-card">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
@@ -3830,6 +5493,9 @@
               <button type="button" class="btn-primary" style="width:auto;margin-top:0;padding:13px 20px;${!isBog?'background:linear-gradient(135deg,#3CA879,#277653);':''}" onclick="document.getElementById('calcSection').scrollIntoView({behavior:'smooth'})">
                 Проверить дату и цену ↓
               </button>
+              <button type="button" class="btn-outline" style="background:rgba(18,15,13,0.75);backdrop-filter:blur(12px);color:var(--accent-2);border-color:var(--border-strong);" onclick="openViewingModal('${loftKey}')">
+                👀 Записаться на показ 15 мин
+              </button>
               <button type="button" class="btn-outline" style="background:rgba(18,15,13,0.75);backdrop-filter:blur(12px);" onclick="navigatePage('${otherKey}')">
                 Сравнить со 2-м залом →
               </button>
@@ -3892,8 +5558,12 @@
             `).join("")}
           </div>
 
-          ${floorplanHtml}
+          <div id="floorplanInteractiveMount">
+            ${renderInteractiveFloorplanInner_(loftKey)}
+          </div>
         </section>
+
+        ${renderDayNightComparisonCard_(loftKey)}
 
         <section class="card reveal-card">
           <div style="font-size:11px;font-weight:800;color:#7CE0B3;text-transform:uppercase;">Всё включено в стоимость аренды</div>
@@ -3981,6 +5651,8 @@
             <div class="utp-item"><div class="utp-val">📸 Фотографы и Рилсмейкеры</div><div class="utp-lbl">Неон, гримёрные лампы и фактурные стены уже дают студийную картинку</div></div>
           </div>
         </section>
+
+        ${renderInviteStudioSection_()}
       `;
     }
 
@@ -4086,16 +5758,18 @@
 
             <div class="subcard" style="border-color:rgba(66,179,130,0.4);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
               <div>
-                <div style="font-size:11px;font-weight:900;color:#7CE0B3;text-transform:uppercase;">🔥 Горящие окна недели</div>
-                <div style="font-size:17px;font-weight:900;margin-top:3px;">Скидка до −${CONFIG.PROMO_HOT_PCT || 15}% на ближайшие свободные даты</div>
-                <p class="muted" style="margin-top:4px;font-size:12.5px;">Следите за Сторис нашего сообщества ВКонтакте или уточните у администратора промокод на ближайшие выходные!</p>
+                <div style="font-size:11px;font-weight:900;color:#7CE0B3;text-transform:uppercase;">🔥 Горящие окна • Ближайшие 7 дней</div>
+                <div style="font-size:17px;font-weight:900;margin-top:3px;">Скидка −${CONFIG.PROMO_HOT_PCT || 15}% на любой свободный день недели (Пн–Вс)</div>
+                <p class="muted" style="margin-top:4px;font-size:12.5px;">Если до праздника осталось не более 7 дней — забирайте любое свободное окно по коду <strong>${CONFIG.PROMO_HOT_CODE || 'ГОРИТ15'}</strong> (и на сутки, и на часы)!</p>
               </div>
-              <a href="${CONFIG.VK_GROUP}" target="_blank" class="btn-outline" style="color:#7CE0B3;border-color:rgba(66,179,130,0.4);">Перейти в группу ВК (vk.ru/sd_loft_21) →</a>
+              <button type="button" class="btn-outline" style="color:#7CE0B3;border-color:rgba(66,179,130,0.45);" onclick="navigatePage('home','hotWindowsSection')">Смотреть горящие окна на 7 дней →</button>
             </div>
           </div>
         </section>
 
         ${renderCalculatorBlock("Рассчитайте точную стоимость вашей даты")}
+
+        ${renderInviteStudioSection_()}
       `;
     }
 
@@ -4350,13 +6024,16 @@
               <button type="button" class="btn-outline" style="border-radius:13px;padding:8px 11px;color:var(--accent-2);white-space:nowrap;flex-shrink:0;" onclick="setTab('mini')">🧮 Гостям</button>
             </div>
 
-            <!-- Навигация по 4 вкладкам (iOS Segmented Control) -->
+            <!-- Навигация по 5 вкладкам Пульта (включая Шахматку броней) -->
             <div class="seg-bar" style="margin-top:14px;">
               <button type="button" class="seg-btn ${state.staffSubTab==='booking'?'active':''}" onclick="haptic('light');state.staffSubTab='booking';render();">➕ Бронь</button>
+              <button type="button" class="seg-btn ${state.staffSubTab==='chess'?'active':''}" onclick="openStaffChessTab()">📋 Шахматка</button>
               <button type="button" class="seg-btn ${state.staffSubTab==='expense'?'active':''}" onclick="haptic('light');state.staffSubTab='expense';render();">💸 Расход</button>
               <button type="button" class="seg-btn ${state.staffSubTab==='tariff'?'active':''}" onclick="haptic('light');state.staffSubTab='tariff';render();">💰 Тариф</button>
               <button type="button" class="seg-btn ${state.staffSubTab==='quick'?'active':''}" onclick="haptic('light');state.staffSubTab='quick';render();">⚡ Сводки</button>
             </div>
+
+            ${state.staffSubTab === "chess" ? renderStaffChessTab_() : ``}
 
             ${state.staffSubTab === "booking" ? `
               <form onsubmit="submitStaffBooking(event)">
@@ -4776,7 +6453,9 @@
         `<main class="container page-enter" id="pageContentMount">${buildActivePageBodyHtml_()}</main>` +
         floatingBarHtml +
         footerHtml +
-        `<div id="lightboxMount">${renderLightboxModal()}</div>`;
+        `<div id="lightboxMount">${renderLightboxModal()}</div>` +
+        `<div id="storyModalMount">${renderStoryModal_()}</div>` +
+        `<div id="viewingModalMount">${renderViewingModal_()}</div>`;
 
       restartCinemaReelTimer_();
       initScrollObservers_();
@@ -4785,6 +6464,9 @@
     recalcStaffRent();
     render(true);
     loadLiveBlocked();
+    if (state.tab === "staff" && state.staffPinOk && state.staffSubTab === "chess") {
+      window.loadStaffChessBookings(false);
+    }
   </script>
 </body>
 </html>
