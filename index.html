@@ -14,7 +14,8 @@
   <link rel="dns-prefetch" href="https://script.googleusercontent.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <link id="sdGoogleFonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <script>setTimeout(function(){var f=document.getElementById('sdGoogleFonts');if(f&&f.media!=='all')f.media='all';},850);</script>
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <title>SD LOFT — Приватные резиденции камерных событий | Чебоксары</title>
   <meta name="description" content="Две приватные ивент-резиденции SD Loft по 120 м² в Чебоксарах (ул. Богдана Хмельницкого, 67 и ул. Текстильщиков, 8к16). Закрытый формат 24/7, концертный звук, караоке с проектором, PlayStation и 0 ₽ пробковый сбор." />
@@ -40,7 +41,7 @@
       --emerald: #4BA882;
       --text-main: #F6F1EA;
       --text-muted: #9E9284;
-      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-serif: "Cormorant Garamond", "Didot", "Bodoni 72", "Playfair Display", Georgia, "Times New Roman", serif;
       --radius-xl: 26px;
       --radius-lg: 18px;
       --radius-md: 14px;
@@ -3350,6 +3351,351 @@
       .couture-cursor { display: none !important; }
     }
 
+
+    /* === v14.2 MOBILE COUTURE PERFECT: ZERO OVERFLOW, 120FPS TOUCH GPU & INSTANT MEDIA === */
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    @supports not (overflow-x: clip) {
+      #app { overflow-x: hidden; }
+    }
+    #app, main.container, .maison-section, footer {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    html.modal-open,
+    html.modal-open body {
+      overflow: hidden !important;
+      overscroll-behavior: none;
+    }
+
+    /* Zero 300ms tap delay on mobile WebViews */
+    button, a, input, select, textarea, .day-cell, .hour-btn, .loft-pick, .toggle-pill, .zone-card {
+      touch-action: manipulation;
+    }
+
+    /* Fix EVERY CSS Grid track from `1fr` (= minmax(auto,1fr)) to `minmax(0,1fr)` so children NEVER blow out mobile width! */
+    .maison-hero {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      width: 100%;
+      max-width: 100%;
+    }
+    .maison-hero > *,
+    .maison-hero-copy,
+    .grid-2 > *,
+    .diptych-col,
+    .finder-hall-card,
+    .scenario-card,
+    .gastro-item-card,
+    .maison-quote,
+    .maison-tenet,
+    .res-drawer-body > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .maison-hero-copy {
+      width: 100%;
+    }
+    .grid-2 {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+    .finder-grid,
+    .showcase-grid,
+    .maps-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .scenario-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    }
+    .equip-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    }
+    .reviews-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    }
+    .hot-windows-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+    }
+    .zones-list {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    }
+    .footer-grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .seg-bar-filter {
+      min-width: 265px;
+      max-width: 100%;
+    }
+
+    /* Lock horizontal swipe strips strictly inside their own box (never pan the page!) */
+    .film-chapters-wrap,
+    .film-chapters-strip,
+    .lookbook-reel,
+    .priv-dates-strip,
+    .table-scroll {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pan-y;
+    }
+
+    .film-chapters-strip {
+      padding-right: 18px;
+    }
+
+    /* Edge-safe Floating Bottom Bar (avoids 100vw scrollbar overflow bug) */
+    .floating-book-bar {
+      left: 12px;
+      right: 12px;
+      width: auto;
+      max-width: 540px;
+      margin: 0 auto;
+      transform: translate3d(0, 145%, 0);
+    }
+    .floating-book-bar.visible {
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Hero CTA group layout */
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    /* Velvet Shimmer Skeleton & Smooth Image Fade-In (0% Blank Collapsed Boxes!) */
+    @keyframes coutureShimmer {
+      0% { background-position: -180% 0; }
+      100% { background-position: 180% 0; }
+    }
+    .img-skeleton {
+      background-color: #0D0B09;
+      background-image: linear-gradient(100deg, rgba(228,184,122,0) 20%, rgba(228,184,122,0.07) 50%, rgba(228,184,122,0) 80%);
+      background-size: 200% 100%;
+      animation: coutureShimmer 2.1s ease-in-out infinite;
+    }
+    .img-skeleton.loaded {
+      animation: none;
+      background-image: none;
+    }
+    .lookbook-frame {
+      min-width: 240px;
+    }
+    .lookbook-frame.loaded {
+      min-width: 150px;
+    }
+    .lux-opt-img,
+    .reveal-card.is-visible {
+      will-change: auto;
+    }
+
+    /* Dynamic Viewport Height (100dvh) for Reservation Drawer & Velvet Menu on Mobile Browsers */
+    .res-drawer {
+      width: min(520px, 100%);
+      height: 100vh;
+      height: 100dvh;
+    }
+    .velvet-menu-backdrop {
+      height: 100vh;
+      height: 100dvh;
+    }
+    .drawer-jump-sum {
+      display: none;
+    }
+
+    /* === MOBILE & TOUCH PERFORMANCE + ERGONOMIC ADAPTATION (<= 960px / Touch) === */
+    @media (max-width: 960px), (hover: none), (pointer: coarse) {
+      /* Kill full-screen SVG feTurbulence filter on mobile GPUs — saves 35-50% scroll frame time! */
+      body::before {
+        display: none !important;
+        content: none !important;
+      }
+      /* Replace expensive multi-layer mobile blurs with crisp high-contrast obsidian */
+      .cinema-portrait-hud,
+      .lookbook-cap,
+      .zone-caption,
+      .floating-book-bar {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(9, 8, 7, 0.93) !important;
+      }
+      .header {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        background: rgba(7, 6, 5, 0.94);
+      }
+      .velvet-menu-backdrop {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #070605 !important;
+      }
+      .res-drawer-backdrop,
+      .viewing-modal-backdrop,
+      .lightbox-backdrop,
+      .story-modal-backdrop {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(5, 4, 4, 0.88) !important;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .maison-hero {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px;
+        margin-top: 14px;
+        min-height: 0;
+      }
+      .grid-2,
+      .finder-grid,
+      .showcase-grid,
+      .maps-grid,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .cinema-portrait-frame {
+        aspect-ratio: 4 / 4.55;
+        max-width: 100%;
+        max-height: 410px;
+        margin: 2px auto 0;
+      }
+      .diptych-stage,
+      .zone-optical-stage {
+        aspect-ratio: 4 / 4.6;
+        max-height: 400px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .couture-header-bar {
+        gap: 8px;
+      }
+      .brand {
+        gap: 9px;
+        min-width: 0;
+      }
+      .brand-logo {
+        width: 48px;
+        height: 35px;
+        padding: 3px 5px;
+      }
+      .lux-kicker {
+        font-size: 9.5px;
+        letter-spacing: 0.13em;
+        gap: 7px;
+        max-width: 100%;
+        flex-wrap: wrap;
+      }
+      .lux-kicker::before {
+        width: 14px;
+      }
+      body:not(.mode-staff) .container h1 {
+        font-size: clamp(29px, 8.2vw, 37px);
+        line-height: 1.08;
+        margin: 10px 0 8px;
+        overflow-wrap: break-word;
+      }
+      body:not(.mode-staff) .container h2 {
+        font-size: clamp(23px, 6.6vw, 30px);
+        line-height: 1.14;
+        overflow-wrap: break-word;
+      }
+      .hero-cta-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        margin-top: 18px;
+        max-width: 100%;
+      }
+      .hero-cta-row .btn-primary,
+      .hero-cta-row .btn-outline {
+        width: 100% !important;
+        justify-content: center;
+        padding: 13px 16px !important;
+      }
+      .maison-metrics-row {
+        gap: 10px;
+        margin-top: 22px;
+        padding-top: 16px;
+        max-width: 100%;
+      }
+      .maison-metric-val {
+        font-size: clamp(20px, 5.6vw, 25px);
+      }
+      .maison-metric-lbl {
+        font-size: 10px;
+      }
+      .film-chapters-wrap {
+        margin-top: 18px;
+      }
+      .film-chapter-card {
+        width: 80px;
+        height: 106px;
+      }
+      .maison-section {
+        padding: 40px 0 0;
+        margin-top: 34px;
+      }
+      .seg-bar-filter {
+        min-width: 0 !important;
+        width: 100%;
+      }
+      .lookbook-frame {
+        height: 315px;
+        min-width: 205px;
+      }
+      .lookbook-frame.loaded {
+        min-width: 135px;
+      }
+      .card {
+        padding: 16px 14px !important;
+      }
+      .res-drawer-head {
+        padding: calc(12px + var(--safe-top)) 14px 11px;
+      }
+      .res-drawer-body {
+        padding: 14px 14px calc(28px + var(--safe-bottom));
+      }
+      .drawer-jump-sum {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 9px 12px;
+        margin-bottom: 10px;
+        background: rgba(228, 184, 122, 0.08);
+        border: 1px solid rgba(228, 184, 122, 0.30);
+        color: var(--accent-2);
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .day-cell {
+        min-height: 44px;
+        padding: 6px 1px;
+      }
+      .diptych-spec-row {
+        font-size: 12px;
+      }
+      .chat-grid .btn-primary,
+      .chat-grid .btn-outline {
+        padding-left: 8px;
+        padding-right: 8px;
+        font-size: 11.5px;
+      }
+    }
+
   </style>
 </head>
 <body class="theme-bogdanka">
@@ -3841,18 +4187,67 @@
       } catch (_) {}
     }
 
-    /* Умная посадка кадра в портретную раму (4:5 / 9:16) и музейное паспарту — 0% размытия по бокам! */
+    /* Умная посадка кадра в портретную раму + защита от сбоев мобильной сети/VPN + фоновый прогрев кэша */
     window.fitEditorialImg_ = function(imgEl) {
-      if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+      if (!imgEl) return;
+      const stage = imgEl.parentElement;
+      if (stage && stage.classList) stage.classList.add("loaded");
+      if (!imgEl.naturalWidth || !imgEl.naturalHeight) return;
       const imgRatio = imgEl.naturalWidth / imgEl.naturalHeight;
-      if (imgRatio <= 0.88) {
+      if (imgRatio <= 0.92) {
         imgEl.style.objectFit = "cover";
         imgEl.style.padding = "0";
       } else {
         imgEl.style.objectFit = "contain";
-        imgEl.style.padding = "16px";
+        imgEl.style.padding = "12px";
       }
     };
+
+    window.onLookbookImgLoad_ = function(imgEl) {
+      if (!imgEl) return;
+      const frame = imgEl.parentElement;
+      if (frame && frame.classList) frame.classList.add("loaded");
+    };
+
+    window.onLuxImgError_ = function(imgEl) {
+      if (!imgEl) return;
+      if (!imgEl.dataset.retriedOnce) {
+        imgEl.dataset.retriedOnce = "1";
+        const orig = imgEl.getAttribute("src") || "";
+        if (orig) {
+          setTimeout(function() {
+            const sep = orig.indexOf("?") === -1 ? "?" : "&";
+            imgEl.src = orig + sep + "r=1";
+          }, 900);
+          return;
+        }
+      }
+      const p = imgEl.parentElement;
+      if (p && p.classList) p.classList.add("loaded");
+      imgEl.style.opacity = "0";
+    };
+
+    function prewarmGalleryImages_() {
+      if (window.__sdGalleryPrewarmed) return;
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && conn.saveData) return;
+      window.__sdGalleryPrewarmed = true;
+      const queue = [];
+      ["bogdanka", "tekstil"].forEach(function(lk) {
+        (LOFTS[lk].zones || []).forEach(function(z) {
+          if (z.img && queue.indexOf(z.img) === -1) queue.push(z.img);
+        });
+      });
+      let idx = 0;
+      function nextImg() {
+        if (idx >= queue.length) return;
+        const im = new Image();
+        im.decoding = "async";
+        im.src = queue[idx++];
+        setTimeout(nextImg, 170);
+      }
+      setTimeout(nextImg, 650);
+    }
 
     /* Книжная типографика: неразрывные пробелы после коротких предлогов и союзов */
     function typoRu_(str) {
@@ -3910,10 +4305,15 @@
       } catch (_) {}
     };
 
-    /* Плавающий курсор-линза на ПК + инерционный оптический параллакс 60 FPS */
+    /* Плавающий курсор-линза и оптический параллакс — СТРОГО только на ПК с мышью (0% нагрузки на телефон!) */
     (function initCoutureCursorAndParallax_() {
       if (window.__coutureMotionBound) return;
       window.__coutureMotionBound = true;
+      const isDesktopPointer = Boolean(
+        window.matchMedia &&
+        window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 961px)").matches
+      );
+      if (!isDesktopPointer) return;
 
       let curX = -100, curY = -100, dstX = -100, dstY = -100, cursorVis = false;
       document.addEventListener("mousemove", function(e) {
@@ -3944,9 +4344,7 @@
         }
         requestAnimationFrame(animCursor);
       }
-      if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        requestAnimationFrame(animCursor);
-      }
+      requestAnimationFrame(animCursor);
 
       window.addEventListener("scroll", function() {
         if (state.tab !== "site") return;
@@ -3960,8 +4358,8 @@
             const rect = img.parentElement.getBoundingClientRect();
             if (rect.bottom < 0 || rect.top > vh) return;
             const rel = ((rect.top + rect.height * 0.5) - vh * 0.5) / vh;
-            const shiftY = Math.max(-16, Math.min(16, -rel * 22));
-            img.style.transform = `scale(1.045) translate3d(0, ${shiftY.toFixed(1)}px, 0)`;
+            const shiftY = Math.max(-14, Math.min(14, -rel * 20));
+            img.style.transform = `scale(1.04) translate3d(0, ${shiftY.toFixed(1)}px, 0)`;
           });
         });
       }, { passive: true });
@@ -4089,9 +4487,6 @@
       const s = String(window.location.search || "");
       const maybeInsideTg = Boolean(
         window.Telegram ||
-        window.TelegramWebviewProxy ||
-        window.TelegramWebview ||
-        ua.indexOf("Telegram") !== -1 ||
         h.indexOf("tgWebAppData") !== -1 ||
         s.indexOf("mode=mini") !== -1 ||
         s.indexOf("mode=staff") !== -1
@@ -5537,10 +5932,23 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    function syncModalBodyLock_() {
+      const anyOpen = Boolean(
+        state.drawerOpen ||
+        state.mobileMenuOpen ||
+        state.storyModal ||
+        state.viewingModalOpen ||
+        state.certModal ||
+        state.lightbox
+      );
+      document.documentElement.classList.toggle("modal-open", anyOpen);
+    }
+
     function refreshLightboxMount_() {
       const m = document.getElementById("lightboxMount");
       if (m) m.innerHTML = renderLightboxModal();
       else render();
+      syncModalBodyLock_();
     }
     window.openLightbox = function(loftId, idx) {
       haptic("light");
@@ -5757,8 +6165,18 @@
           vid.style.display = "none";
           return;
         }
-        vid.src = chosen;
-        vid.load();
+        fetch(chosen, { method: "HEAD" })
+          .then(function(res) {
+            const ct = String(res.headers.get("content-type") || "").toLowerCase();
+            if (res.ok && ct.indexOf("video") !== -1) {
+              vid.src = chosen;
+              vid.load();
+            } else {
+              try { sessionStorage.setItem("sd_no_mp4_" + chosen, "1"); } catch (_) {}
+              vid.style.display = "none";
+            }
+          })
+          .catch(function() { vid.style.display = "none"; });
       }, 1350);
     }
 
@@ -5861,14 +6279,14 @@
       return `
         <div class="cinema-media-layer">
           ${reel.slides.map((sl, i) => `
-            <div class="cinema-slide ${i === curIdx ? 'active' : ''}">
+            <div class="cinema-slide img-skeleton ${i === curIdx ? 'active' : ''}">
               <img
                 class="lux-opt-img"
                 ${i === curIdx ? `src="${sl.img}" fetchpriority="high"` : `data-lazy-src="${sl.img}"`}
                 decoding="async"
                 alt="${escAttr(sl.caption)}"
                 onload="fitEditorialImg_(this)"
-                onerror="this.style.display='none'"
+                onerror="onLuxImgError_(this)"
               />
             </div>
           `).join("")}
@@ -5987,6 +6405,10 @@
               <button type="button" class="btn-outline" style="padding:8px 13px;" onclick="closeResDrawer()">✕</button>
             </div>
             <div class="res-drawer-body" id="resDrawerBodyMount">
+              <button type="button" class="drawer-jump-sum" onclick="var s=document.getElementById('drwSummaryMount');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});">
+                <span>Итоговый расчёт: <strong style="color:#FFFDF9;">${fmt(calc().total)} ₽</strong></span>
+                <span>К оформлению ↓</span>
+              </button>
               ${renderCalculatorInnerHtml_("Выберите резиденцию и дату", true)}
             </div>
           </aside>
@@ -6040,6 +6462,7 @@
       if (dm) dm.innerHTML = renderResDrawerModal_();
       const cm = document.getElementById("certModalMount");
       if (cm) cm.innerHTML = renderCertModal_();
+      syncModalBodyLock_();
     }
 
     /* --- 1. КРУЖОЧКИ-СТОРИС СО ЗВУКОМ (9:16 ПЛЕЕР) --- */
@@ -6115,8 +6538,8 @@
           </div>
           <div class="film-chapters-strip">
             ${STORIES_DATA.map((st, idx) => `
-              <button type="button" class="film-chapter-card" onclick="openStoryModal(${idx})">
-                <img src="${st.img}" alt="${escAttr(st.ringTitle)}" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+              <button type="button" class="film-chapter-card img-skeleton" onclick="openStoryModal(${idx})">
+                <img src="${st.img}" alt="${escAttr(st.ringTitle)}" decoding="async" onload="onLookbookImgLoad_(this)" onerror="onLuxImgError_(this)" />
                 <div class="film-chapter-shade"></div>
                 <span class="film-chapter-num">${romans[idx] || ("0" + (idx + 1))}</span>
                 <span class="film-chapter-play">▶</span>
@@ -6303,7 +6726,7 @@
             <h2 style="margin-top:6px;">Свободные даты недели на <span class="lux-italic">особых условиях</span></h2>
           </div>
 
-          <div class="seg-bar" style="min-width:265px;">
+          <div class="seg-bar seg-bar-filter">
             <button type="button" class="seg-btn ${state.hotFilterLoft==='all'?'active':''}" onclick="setHotLoftFilter('all')">Оба (${allOffers.length})</button>
             <button type="button" class="seg-btn ${state.hotFilterLoft==='bogdanka'?'active':''}" onclick="setHotLoftFilter('bogdanka')">Богданка (${bogCnt})</button>
             <button type="button" class="seg-btn ${state.hotFilterLoft==='tekstil'?'active-emerald':''}" onclick="setHotLoftFilter('tekstil')">Текстиль (${tekCnt})</button>
@@ -6539,7 +6962,7 @@
             <div class="lux-kicker">Архитектурный Lookbook</div>
             <h2 style="margin-top:6px;">Пространство и свет <span class="lux-italic">без кадрирования</span></h2>
           </div>
-          <div class="seg-bar" style="min-width:270px;">
+          <div class="seg-bar seg-bar-filter">
             <button type="button" class="seg-btn ${flt==='all'?'active':''}" onclick="setLookbookFilter('all')">Обе резиденции</button>
             <button type="button" class="seg-btn ${flt==='bogdanka'?'active':''}" onclick="setLookbookFilter('bogdanka')">Богданка, 67</button>
             <button type="button" class="seg-btn ${flt==='tekstil'?'active-emerald':''}" onclick="setLookbookFilter('tekstil')">Текстиль, 8к16</button>
@@ -6548,8 +6971,8 @@
 
         <div class="lookbook-reel">
           ${ordered.map((it, n) => `
-            <button type="button" class="lookbook-frame" onclick="openLightbox('${it.loft}', ${it.idx})">
-              <img src="${it.img}" alt="${escAttr(it.title)}" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'" />
+            <button type="button" class="lookbook-frame img-skeleton" onclick="openLightbox('${it.loft}', ${it.idx})">
+              <img src="${it.img}" alt="${escAttr(it.title)}" ${n < 4 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onload="onLookbookImgLoad_(this)" onerror="onLuxImgError_(this)" />
               <div class="lookbook-cap">
                 <span style="color:${it.loft==='tekstil'?'#84D9B3':'var(--accent-2)'};font-family:var(--font-serif);font-style:italic;margin-right:5px;">0${n + 1}</span>
                 <span>${it.title}</span>
@@ -6914,7 +7337,7 @@
               <div class="lux-kicker ${!isBog?'emerald':''}">${ico_('compass')} Архитектурный план резиденции • Нажмите на камеру 01–07</div>
               <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;max-width:620px;">${layoutHint}</div>
             </div>
-            <div class="seg-bar" style="min-width:270px;">
+            <div class="seg-bar seg-bar-filter">
               <button type="button" class="seg-btn ${isBanquet?'active':''}" onclick="setFloorplanLayout('banquet','${loftKey}')">Банкет (до 30)</button>
               <button type="button" class="seg-btn ${!isBanquet?'active':''}" onclick="setFloorplanLayout('party','${loftKey}')">Фуршет и танцпол (до 50)</button>
             </div>
@@ -7648,7 +8071,7 @@
       const calcEl = document.getElementById("calcSection");
       if (calcEl) calcEl.innerHTML = renderCalculatorInnerHtml_(window.__lastCalcHeading, false);
       const drwBody = document.getElementById("resDrawerBodyMount");
-      if (drwBody) drwBody.innerHTML = renderCalculatorInnerHtml_("Выберите резиденцию и дату", true);
+      if (drwBody) drwBody.innerHTML = `<button type="button" class="drawer-jump-sum" onclick="var s=document.getElementById('drwSummaryMount');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});"><span>Итоговый расчёт: <strong style="color:#FFFDF9;">${fmt(calc().total)} ₽</strong></span><span>К оформлению ↓</span></button>` + renderCalculatorInnerHtml_("Выберите резиденцию и дату", true);
 
       window.__shownTotalRub = prevShown;
       animateTotalPriceDom_(calc().total);
@@ -7780,7 +8203,7 @@
               Два закрытых клубных пространства по 120 м² только для ваших гостей. Концертный звук, караоке с проектором, PlayStation и клининг включены в стоимость.
             </p>
 
-            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;">
+            <div class="hero-cta-row">
               <button type="button" class="btn-primary" style="width:auto;margin-top:0;padding:14px 26px;" onclick="openResDrawer()">
                 Проверить дату и бюджет →
               </button>
@@ -7828,8 +8251,8 @@
           <div class="maison-diptych">
             <!-- Резиденция I -->
             <article class="diptych-col">
-              <div class="diptych-stage" onclick="navigatePage('bogdanka')">
-                <img class="lux-opt-img" src="./b1.jpg" loading="lazy" decoding="async" alt="Богдана Хмельницкого 67" onload="fitEditorialImg_(this)" onerror="this.style.display='none'" />
+              <div class="diptych-stage img-skeleton" onclick="navigatePage('bogdanka')">
+                <img class="lux-opt-img" src="./b1.jpg" decoding="async" alt="Богдана Хмельницкого 67" onload="fitEditorialImg_(this)" onerror="onLuxImgError_(this)" />
                 <div style="position:absolute;top:14px;left:14px;z-index:3;">
                   <span class="badge" style="background:rgba(10,8,7,0.78);backdrop-filter:blur(8px);"><span class="lux-dot"></span> Резиденция I</span>
                 </div>
@@ -7851,8 +8274,8 @@
 
             <!-- Резиденция II -->
             <article class="diptych-col">
-              <div class="diptych-stage" style="border-color:rgba(75,168,130,0.22);" onclick="navigatePage('tekstil')">
-                <img class="lux-opt-img" src="./t1.jpg" loading="lazy" decoding="async" alt="Текстильщиков 8к16" onload="fitEditorialImg_(this)" onerror="this.style.display='none'" />
+              <div class="diptych-stage img-skeleton" style="border-color:rgba(75,168,130,0.22);" onclick="navigatePage('tekstil')">
+                <img class="lux-opt-img" src="./t1.jpg" decoding="async" alt="Текстильщиков 8к16" onload="fitEditorialImg_(this)" onerror="onLuxImgError_(this)" />
                 <div style="position:absolute;top:14px;left:14px;z-index:3;">
                   <span class="badge" style="background:rgba(10,8,7,0.78);backdrop-filter:blur(8px);color:#84D9B3;border-color:rgba(75,168,130,0.4);"><span class="lux-dot tek"></span> Резиденция II</span>
                 </div>
@@ -7972,9 +8395,9 @@
               ${typoRu_(lf.desc)}. Приватное размещение от 10 до 50 персон, нулевой пробковый сбор и свобода музыки 24/7.
             </p>
 
-            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;">
-              <button type="button" class="btn-primary" style="width:auto;margin-top:0;padding:13px 24px;${!isBog?'background:linear-gradient(135deg,#3CA879,#277653);':''}" onclick="document.getElementById('calcSection').scrollIntoView({behavior:'smooth'})">
-                Выбрать дату и время ↓
+            <div class="hero-cta-row">
+              <button type="button" class="btn-primary" style="width:auto;margin-top:0;padding:13px 24px;${!isBog?'background:linear-gradient(135deg,#3CA879,#277653);':''}" onclick="openResDrawer('${loftKey}')">
+                Выбрать дату и время →
               </button>
               <button type="button" class="btn-outline" style="padding:13px 18px;color:var(--accent-2);border-color:var(--border-strong);display:inline-flex;align-items:center;gap:6px;" onclick="openViewingModal('${loftKey}')">
                 ${ico_('eye')} Назначить показ
@@ -8017,8 +8440,8 @@
 
           <div class="lookbook-reel">
             ${lf.zones.map((z, idx) => `
-              <button type="button" class="lookbook-frame" onclick="openLightbox('${loftKey}', ${idx})">
-                <img src="${z.img}" alt="${escAttr(z.name)}" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'" />
+              <button type="button" class="lookbook-frame img-skeleton" onclick="openLightbox('${loftKey}', ${idx})">
+                <img src="${z.img}" alt="${escAttr(z.name)}" ${idx < 4 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onload="onLookbookImgLoad_(this)" onerror="onLuxImgError_(this)" />
                 <div class="lookbook-cap">
                   <span class="photo-thumb-num">0${idx + 1}</span>${z.name.split('(')[0].trim()}
                 </div>
@@ -8043,8 +8466,8 @@
             </div>
 
             <div>
-              <div id="zonePreviewBox" class="zone-optical-stage" onclick="openLightbox('${loftKey}', ${state.zoneIdx})">
-                <img id="zonePreviewImg" class="lux-opt-img" src="${zn.img}" loading="lazy" decoding="async" alt="${escAttr(zn.name)}" onload="fitEditorialImg_(this)" onerror="this.style.display='none'" />
+              <div id="zonePreviewBox" class="zone-optical-stage img-skeleton" onclick="openLightbox('${loftKey}', ${state.zoneIdx})">
+                <img id="zonePreviewImg" class="lux-opt-img" src="${zn.img}" decoding="async" alt="${escAttr(zn.name)}" onload="fitEditorialImg_(this)" onerror="onLuxImgError_(this)" />
                 <div class="zone-caption">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
                     <span id="zoneCapTime" style="font-size:10px;font-weight:700;letter-spacing:0.1em;color:var(--accent-2);">КАМЕРА ${zn.t}</span>
@@ -8796,7 +9219,7 @@
                   ${renderBrandLogoSvg_()}
                 </div>
                 <div>
-                  <div style="font-weight:700;letter-spacing:0.2em;font-size:14.5px;">SD LOFT</div>
+                  <div style="font-weight:700;letter-spacing:0.18em;font-size:14px;white-space:nowrap;">SD LOFT</div>
                   <div class="hide-mob" style="font-size:8.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.2em;">Private Residences • Cheboksary</div>
                 </div>
               </div>
@@ -8908,7 +9331,8 @@
     recalcStaffRent();
     render(true);
     setTimeout(loadLiveBlocked, 180);
-    setTimeout(probeAmbientMp3_, 900);
+    setTimeout(prewarmGalleryImages_, 550);
+    setTimeout(probeAmbientMp3_, 1100);
     if (state.tab === "staff" && state.staffPinOk && state.staffSubTab === "chess") {
       window.loadStaffChessBookings(false);
     }
