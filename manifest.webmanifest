@@ -1,0 +1,60 @@
+{
+  "name": "SD LOFT — Приватные лофт-пространства 120 м² | Чебоксары",
+  "short_name": "SD LOFT",
+  "description": "Два закрытых клубных лофт-пространства по 120 м² в Чебоксарах (Богданка, 67 и Текстильщиков, 8к16). Свой бар 0 ₽, акустика 24/7, онлайн-резерв.",
+  "lang": "ru-RU",
+  "start_url": "/-sd-loft-21/?utm_source=pwa",
+  "scope": "/-sd-loft-21/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070605",
+  "theme_color": "#070605",
+  "categories": [
+    "lifestyle",
+    "entertainment",
+    "events"
+  ],
+  "icons": [
+    {
+      "src": "/-sd-loft-21/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/-sd-loft-21/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/-sd-loft-21/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/-sd-loft-21/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Рассчитать дату и прайс",
+      "short_name": "Бронь",
+      "url": "/-sd-loft-21/prices/#booking-atelier"
+    },
+    {
+      "name": "Лофт Богданка, 67",
+      "short_name": "Богданка",
+      "url": "/-sd-loft-21/bogdanka/"
+    },
+    {
+      "name": "Лофт Текстильщиков, 8к16",
+      "short_name": "Текстиль",
+      "url": "/-sd-loft-21/tekstil/"
+    }
+  ]
+}

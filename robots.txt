@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /-sd-loft-21/staff
+
+Sitemap: https://sd-loft-21.github.io/-sd-loft-21/sitemap-index.xml
