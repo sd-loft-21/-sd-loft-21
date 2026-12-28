@@ -799,7 +799,7 @@ function breakdown(el,label,price,attr){
  const val=row(line,'strong',rub(price));
  if(attr)val.dataset[attr]='';
 }
-function showPrices(out,results,s,msg){
+function showPrices(out,results,s,msg,{preview=false}={}){
  const first=results[0];
  // Если условия полностью совпадают, достаточно показать одну смету за один зал.
  const same=results.length>1&&results.every(r=>r.base===first.base&&r.extra===first.extra&&
@@ -807,7 +807,8 @@ function showPrices(out,results,s,msg){
  if(same)results=[first];
  const single=results.length===1;
  const onlyOne=single&&!same&&s.which==='all';
- row(out,'p',same?'Любой из залов · за один лофт':single?'Предварительная стоимость':'Стоимость каждого лофта','quoteKind');
+ const heading=same?'Любой из залов · за один лофт':single?'Предварительная стоимость':'Стоимость каждого лофта';
+ row(out,'p',preview?(same?'Для сравнения · за один лофт':'Стоимость для сравнения'):heading,'quoteKind');
  for(const result of results){
   const name=rooms[result.k].name;
   const entry=row(out,'div','','quoteEntry');
@@ -815,14 +816,16 @@ function showPrices(out,results,s,msg){
   row(r,'span',single&&!onlyOne?'Аренда':name);row(r,'b',rub(result.total));
   const price=s.kind==='evening'?(result.special?'Особый тариф · вечер ':'Вечер ')+rub(result.base):s.hours+' ч × '+rub(result.rate);
   row(entry,'small',price+(result.extra?'  +  '+rub(result.extra)+' за гостей':' · без доплаты за гостей'),'baseInfo');
+  if(preview)continue;
   if(single)breakdown(entry,'Предоплата в счёт аренды',result.payment.prepayment,'prepayment');
   breakdown(entry,single?'Остаток за аренду':'После предоплаты',result.payment.balance,'balance');
   msg.push((same?'Ориентир за один лофт':'Ориентир для лофта «'+name+'»')+' — '+rub(result.total)+'.');
  }
- if(!single)breakdown(out,'Предоплата за один лофт',first.payment.prepayment,'prepayment');
+ if(!preview&&!single)breakdown(out,'Предоплата за один лофт',first.payment.prepayment,'prepayment');
  const collateral=row(out,'div','','collateral');
  breakdown(collateral,'Возвратный залог',first.payment.deposit,'deposit');
  row(collateral,'small','Отдельно при заезде. В аренду не входит.');
+ if(preview)return;
  const alternatives=results.filter(item=>item.eveningOffer);
  if(alternatives.length){
   const pane=row(out,'div','','alternative');
@@ -895,8 +898,23 @@ function renderEstimate(){
  if($(field).validity.badInput||s.day&&(s.day<today||s.day.length!==10))return error(field,'Проверьте дату. Выберите сегодняшний или будущий день.');
  if(availability.exceeds)return error(field,'Выберите дату в ближайшие 12 месяцев или позвоните администратору.');
  if(!visit&&!wedding&&s.day===today&&s.kind==='evening'&&localClock()>='16:00')return error('kind','Сегодняшний вечер уже начался. Выберите почасовую аренду или другую дату.');
+ const hour=s.kind==='evening'?16:+s.start,time=String(hour).padStart(2,'0')+':00';
+ const startPassed=s.day===today&&time<=localClock();
+ const calculateRoom=k=>quote.calculate({venue:k,date:s.day,mode:s.kind,start:s.start,hours:s.hours,guests:s.guests,today,now:localClock()});
  if(availability.blocked){
-  error(field,availability.hard?'Эта дата закрыта для выбранного формата. Выберите другой день или лофт.':'Выбранные часы пересекаются с мероприятием или уборкой. Выберите другое время.');
+  // Дата могла остаться при смене зала, переходе по ссылке или обновлении расписания.
+  // Сначала убираем заявку и ссылки. Справочный расчёт не меняет доступность.
+  error(field,availability.hard?'Эта дата недоступна. Выберите другой день или лофт.':'Выбранные часы пересекаются с мероприятием или уборкой. Выберите другое время.');
+  if(!visit&&!wedding&&!startPassed&&$('guests').validity.valid&&/^\d{1,3}$/.test(s.guests)){
+   const venues=s.which==='all'?['B','T']:[s.which];
+   const priced=venues.map(k=>({...calculateRoom(k),k})).filter(r=>r.valid&&r.total!==null);
+   if(priced.length){
+    const period=document.createElement('b');
+    period.className='period';period.textContent=priced[0].period;out.prepend(period);
+    showPrices(out,priced,s,null,{preview:true});
+    if(s.add.length)row(out,'p','Дополнительные услуги в расчёт не входят.','onRequest');
+   }
+  }
   const again=row(out,'button','Выбрать другую дату','lineLink');again.type='button';again.onclick=()=>occupancy.open();
   return;
  }
@@ -905,8 +923,7 @@ function renderEstimate(){
   if(!s.start)return error('start','Выберите время начала заново. Аренда от '+minHours+' часов, до 04:00 следующего дня. Самое позднее начало — в полночь.');
   if(!s.hours)return error('hours','Выберите продолжительность заново. Аренда от '+minHours+' часов подряд, до 04:00 следующего дня.');
  }
- const hour=s.kind==='evening'?16:+s.start,time=String(hour).padStart(2,'0')+':00';
- if(!visit&&!wedding&&s.day===today&&time<=localClock())return error(s.kind==='evening'?'kind':'start','Это время в Чебоксарах уже прошло. Выберите более позднее начало или другую дату.');
+ if(!visit&&!wedding&&startPassed)return error(s.kind==='evening'?'kind':'start','Это время в Чебоксарах уже прошло. Выберите более позднее начало или другую дату.');
  const venue=list.length>1?(visit?'обоих лофтов':'лофта. Сравниваю Богданку и Текстиль'):'лофта «'+rooms[s.which].name+'»';
  msg.push('Здравствуйте! '+(visit?'Хочу договориться о просмотре ':'Хочу уточнить дату и стоимость аренды ')+venue+'.');
  if(s.why!=='unset')msg.push('Повод — '+(s.why==='party'?'частная вечеринка':$('why').selectedOptions[0].text.toLowerCase())+'.');
@@ -923,7 +940,7 @@ function renderEstimate(){
   if(wedding)showWedding(out,s,msg);
   else if(given){
    for(const k of list){
-    const res=quote.calculate({venue:k,date:s.day,mode:s.kind,start:s.start,hours:s.hours,guests:s.guests,today,now:localClock()});
+    const res=calculateRoom(k);
     if(!res.valid)return error('day',res.reason);
     results.push({...res,eveningOffer:availability.evening(k)?res.eveningOffer:null,k});
    }
