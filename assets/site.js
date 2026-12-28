@@ -131,18 +131,21 @@
       return unpriced(true, "Вместимость лофта — до " + capacity[venue] + " гостей.", special, period, notes);
     }
     // Для ручной оценки заявку можно сформировать без числовой цены.
-    if (special && mode === "hour") {
-      return unpriced(true, "На эту дату действует особый тариф. Почасовую стоимость уточнит администратор.", special, period, notes);
-    }
     if (special && price === null) {
-      return unpriced(true, "На эту дату действует особый тариф. Стоимость вечера уточнит администратор.", special, period, notes);
+      return unpriced(true, "На эту дату действует особый тариф. Стоимость аренды уточнит администратор.", special, period, notes);
     }
     if (guests < 10) {
       return unpriced(true, "Для такой компании стоимость нужно уточнить у администратора.", special, period, notes);
     }
 
     const row = ratesFor(day);
-    const rate = special ? price : mode === "hour" ? row.hour : row[venue];
+    // Согласовано: праздничный час = пакет / 6,5 с округлением до ближайших 100 рублей.
+    const eveningRate = special ? price : row[venue];
+    const hourlyRate = special ? Math.round(price / 650) * 100 : row.hour;
+    const rate = mode === "hour" ? hourlyRate : eveningRate;
+    if (!Number.isSafeInteger(rate) || rate <= 0) {
+      return unpriced(true, "Стоимость аренды уточнит администратор.", special, period, notes);
+    }
     const base = mode === "hour" ? rate * hours : rate;
     const extra = guestExtra(guests);
     const total = base + extra;
@@ -154,15 +157,15 @@
     // atArrival — справочная сумма двух разных платежей. Срок выплаты остатка согласуют отдельно.
     const payment = { prepayment, balance, deposit, atArrival: balance + deposit };
     notes.push(special
-      ? "Ориентир по особому тарифу с 16:00 до 04:00. Дату и сумму проверит администратор."
+      ? (mode === "hour" ? "Ориентир по особому почасовому тарифу. " : "Ориентир по особому тарифу с 16:00 до 04:00. ") + "Дату и сумму проверит администратор."
       : "Ориентир по базовому тарифу. В праздники цена может отличаться. Дату и сумму проверит администратор.");
     notes.push("Возвратный залог, дополнительные услуги и скидки в стоимость аренды не входят.");
     // Сегодня после начала пакета нельзя предлагать гостю уже прошедшее время.
     const canStart = date > today || (typeof input.now === "string" &&
       /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(input.now) && input.now < "16:00");
     let eveningOffer = null;
-    if (mode === "hour" && start >= 16 && end <= 28 && canStart && base > row[venue]) {
-      eveningOffer = { total: row[venue] + extra, saving: base - row[venue] };
+    if (mode === "hour" && start >= 16 && end <= 28 && canStart && base > eveningRate) {
+      eveningOffer = { total: eveningRate + extra, saving: base - eveningRate };
       notes.push("Для этого интервала пакет с 16:00 до 04:00 может быть выгоднее.");
     }
     return { valid: true, reason: "", special, base, extra, total, rate, period, notes, payment, eveningOffer };
