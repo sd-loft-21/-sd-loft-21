@@ -1,0 +1,42 @@
+/* One duration curve for whole-page changes, shorter exits for controls. */
+:root{--blend:cubic-bezier(.36,0,.24,1)}
+[data-view]:not([hidden]){animation:none}
+.full{position:relative}
+img.afterimage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:cover}
+.full img.afterimage{object-fit:contain;background:#161310}
+@keyframes sdScreen{from{opacity:0}to{opacity:1}}
+@keyframes sdEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sdShade{from{opacity:1}to{opacity:0}}
+@keyframes sdExit{from{opacity:1}to{opacity:.42}}
+@keyframes sdArrive{from{opacity:.42}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-group(root){animation-duration:.6s}
+ ::view-transition-image-pair(root){isolation:isolate}
+ ::view-transition-old(root){animation:none;mix-blend-mode:normal;opacity:1}
+ ::view-transition-new(root){animation:sdScreen .6s var(--blend) both;mix-blend-mode:normal}
+ html.sd-arrive{animation:sdArrive .41s ease-out backwards}
+ html.sd-exit{animation:sdExit .19s ease-in both}
+ html.sd-exit dialog[open]{opacity:.42;transition:opacity .19s ease-in}
+ #menu[open]{animation:sdScreen .46s var(--blend) backwards}
+ #menu[open]::backdrop{backdrop-filter:none;background:transparent}
+ #ask[open],#film[open],#viewer[open],#connect[open]{animation:sdEnter .49s var(--lift) backwards}
+ dialog[open]::backdrop{animation:sdScreen .39s ease-out both}
+ dialog[open][data-leaving]::backdrop{animation:sdShade .32s ease-in-out both}
+ #menu[open] nav a{animation-duration:.54s}
+ .cinema::after{z-index:2}
+ .cinema .frame[aria-hidden=false]{z-index:1;transition:opacity .68s var(--blend)}
+ .cinema .frame[aria-hidden=true]{opacity:0;transition:none}
+ .cinema .frame[aria-hidden=true].sd-under{opacity:1;z-index:0}
+ .cinema .frame.sd-under img{transform:none}
+ .cinema .frame img{transition:transform 1.15s var(--lift)}
+ .curtain .frame:first-child img{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+
+.roll>img.afterimage{object-fit:contain;z-index:3}
+.angle:not([hidden]) picture{animation:none}
+@media(prefers-reduced-motion:no-preference){
+ .helpBox [data-answers]:not([hidden]){animation:sdScreen .36s ease-out}
+}

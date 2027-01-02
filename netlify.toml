@@ -1,0 +1,14 @@
+[build]
+  base = "release"
+  command = "node build.mjs && node verify.mjs && node --test test.mjs"
+  publish = "www"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[context.production]
+  command = "node build.mjs && node verify.mjs && node --test test.mjs && node preflight.mjs"
